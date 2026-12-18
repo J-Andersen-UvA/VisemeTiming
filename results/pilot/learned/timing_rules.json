@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "exploratory",
+  "method": "learned",
+  "response": "duration share multiplied by the number of aligned visemes",
+  "minimumSamples": 20,
+  "minimumDistinctWords": 5,
+  "minimumContextDates": 2,
+  "trainingMouthings": 16,
+  "trainingDates": [
+    "20240925"
+  ],
+  "holdoutDates": [],
+  "heldOutMouthings": 0,
+  "heldOutMeanAbsoluteShareError": null,
+  "signerIdsAvailable": false,
+  "validationNote": "Held out recording dates. A signer may occur on more than one date.",
+  "defaultWeight": 1.0,
+  "baseWeights": {},
+  "application": "Use a matching triplet multiplier, otherwise the geometric mean of matching pair multipliers. Normalize the resulting weights to the selected duration.",
+  "contextAdjustments": [],
+  "recordingsSelected": 6,
+  "recordingsProcessed": 6,
+  "recordingIds": [
+    "M20240925_1819",
+    "M20240925_1849",
+    "M20240925_1882",
+    "M20240925_1918",
+    "M20240925_1962",
+    "M20240925_1993"
+  ],
+  "failedRecordings": []
+}

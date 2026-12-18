@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5328_M20240925_1819\\M20240925_1819.mp4",
+    "landmarks": "D:\\videoDataZNN\\5328_M20240925_1819\\M20240925_1819_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5328_M20240925_1819\\M20240925_1819_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 2500,
+        "endMs": 3174,
+        "text": "wij (h/zij en ik)",
+        "mouthType": "sign cue",
+        "candidate": "wij"
+      },
+      {
+        "startMs": 3280,
+        "endMs": 3986,
+        "text": "romper",
+        "mouthType": "sign cue",
+        "candidate": "romper"
+      },
+      {
+        "startMs": 4136,
+        "endMs": 5058,
+        "text": "uitdoen",
+        "mouthType": "sign cue",
+        "candidate": "uitdoen"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1819": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "wij (h/zij en ik)",
+          "candidate": "wij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2500,
+          "cueEndMs": 3174,
+          "elanStart": 150,
+          "elanEnd": 191,
+          "mouthingStartFrame": 137,
+          "mouthingEndFrame": 206,
+          "segments": [
+            {
+              "phoneme": "ʋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 137,
+              "end": 192,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.7971014492753623,
+              "relativeDuration": 0.7971014492753623
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 192,
+              "end": 206,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.7971014492753623,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.2028985507246377
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "romper",
+          "candidate": "romper",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3280,
+          "cueEndMs": 3986,
+          "elanStart": 197,
+          "elanEnd": 239,
+          "mouthingStartFrame": 192,
+          "mouthingEndFrame": 254,
+          "segments": [
+            {
+              "phoneme": "r",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɔ",
+              "viseme": "oh",
+              "start": 192,
+              "end": 230,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.6129032258064516,
+              "relativeDuration": 0.6129032258064516
+            },
+            {
+              "phoneme": "m",
+              "viseme": "m",
+              "start": 230,
+              "end": 235,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.6129032258064516,
+              "relativeEnd": 0.6935483870967742,
+              "relativeDuration": 0.08064516129032262
+            },
+            {
+              "phoneme": "p",
+              "viseme": "bp",
+              "start": 235,
+              "end": 237,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.6935483870967742,
+              "relativeEnd": 0.7258064516129032,
+              "relativeDuration": 0.032258064516129004
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "start": 237,
+              "end": 254,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.7258064516129032,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.27419354838709675
+            },
+            {
+              "phoneme": "r",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "text": "uitdoen",
+          "candidate": "uitdoen",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 4136,
+          "cueEndMs": 5058,
+          "elanStart": 248,
+          "elanEnd": 304,
+          "mouthingStartFrame": 235,
+          "mouthingEndFrame": 300,
+          "segments": [
+            {
+              "phoneme": "œ",
+              "viseme": "eu",
+              "start": 235,
+              "end": 237,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.03076923076923077,
+              "relativeDuration": 0.03076923076923077
+            },
+            {
+              "phoneme": "y",
+              "viseme": "uu",
+              "start": 237,
+              "end": 240,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.03076923076923077,
+              "relativeEnd": 0.07692307692307693,
+              "relativeDuration": 0.046153846153846156
+            },
+            {
+              "phoneme": "t",
+              "viseme": "tdn",
+              "start": 240,
+              "end": 269,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.07692307692307693,
+              "relativeEnd": 0.5230769230769231,
+              "relativeDuration": 0.4461538461538462
+            },
+            {
+              "phoneme": "d",
+              "viseme": "tdn",
+              "start": 269,
+              "end": 300,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.5230769230769231,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.4769230769230769
+            },
+            {
+              "phoneme": "u",
+              "viseme": "oe",
+              "skipped": true,
+              "skippedReason": "alignment"
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "alignment"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

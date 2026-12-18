@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5427_M20240925_1918\\M20240925_1918.mp4",
+    "landmarks": "D:\\videoDataZNN\\5427_M20240925_1918\\M20240925_1918_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5427_M20240925_1918\\M20240925_1918_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 1260,
+        "endMs": 1920,
+        "text": "zeehonden",
+        "mouthType": "sign cue",
+        "candidate": "zeehonden"
+      },
+      {
+        "startMs": 2040,
+        "endMs": 2550,
+        "text": "IX",
+        "mouthType": "sign cue",
+        "candidate": "ix"
+      },
+      {
+        "startMs": 2830,
+        "endMs": 4150,
+        "text": "voeren",
+        "mouthType": "sign cue",
+        "candidate": "voeren"
+      },
+      {
+        "startMs": 4240,
+        "endMs": 4550,
+        "text": "jij",
+        "mouthType": "sign cue",
+        "candidate": "jij"
+      },
+      {
+        "startMs": 4630,
+        "endMs": 4870,
+        "text": "zien",
+        "mouthType": "sign cue",
+        "candidate": "zien"
+      },
+      {
+        "startMs": 4920,
+        "endMs": 5100,
+        "text": "willen",
+        "mouthType": "sign cue",
+        "candidate": "willen"
+      },
+      {
+        "startMs": 5180,
+        "endMs": 5560,
+        "text": "jij",
+        "mouthType": "sign cue",
+        "candidate": "jij"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1918": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "zeehonden",
+          "candidate": "zeehonden",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 1260,
+          "cueEndMs": 1920,
+          "elanStart": 76,
+          "elanEnd": 116,
+          "mouthingStartFrame": 65,
+          "mouthingEndFrame": 129,
+          "segments": [
+            {
+              "phoneme": "z",
+              "viseme": "sz",
+              "start": 65,
+              "end": 70,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.078125,
+              "relativeDuration": 0.078125
+            },
+            {
+              "phoneme": "eː",
+              "viseme": "eh",
+              "start": 70,
+              "end": 113,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.078125,
+              "relativeEnd": 0.75,
+              "relativeDuration": 0.671875
+            },
+            {
+              "phoneme": "h",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɔ",
+              "viseme": "oh",
+              "start": 113,
+              "end": 125,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.75,
+              "relativeEnd": 0.9375,
+              "relativeDuration": 0.1875
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 125,
+              "end": 127,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9375,
+              "relativeEnd": 0.96875,
+              "relativeDuration": 0.03125
+            },
+            {
+              "phoneme": "d",
+              "viseme": "tdn",
+              "start": 127,
+              "end": 129,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.96875,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.03125
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "skipped": true,
+              "skippedReason": "alignment"
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "alignment"
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "IX",
+          "candidate": "ix",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2040,
+          "cueEndMs": 2550,
+          "elanStart": 123,
+          "elanEnd": 153,
+          "mouthingStartFrame": 108,
+          "mouthingEndFrame": 139,
+          "segments": [
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 108,
+              "end": 113,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.16129032258064516,
+              "relativeDuration": 0.16129032258064516
+            },
+            {
+              "phoneme": "k",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "s",
+              "viseme": "sz",
+              "start": 113,
+              "end": 139,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.16129032258064516,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.8387096774193549
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "text": "voeren",
+          "candidate": "voeren",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2830,
+          "cueEndMs": 4150,
+          "elanStart": 170,
+          "elanEnd": 249,
+          "mouthingStartFrame": 158,
+          "mouthingEndFrame": 242,
+          "segments": [
+            {
+              "phoneme": "v",
+              "viseme": "fv",
+              "start": 158,
+              "end": 192,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.40476190476190477,
+              "relativeDuration": 0.40476190476190477
+            },
+            {
+              "phoneme": "u",
+              "viseme": "oe",
+              "start": 192,
+              "end": 199,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.40476190476190477,
+              "relativeEnd": 0.4880952380952381,
+              "relativeDuration": 0.08333333333333331
+            },
+            {
+              "phoneme": "r",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "start": 199,
+              "end": 237,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.4880952380952381,
+              "relativeEnd": 0.9404761904761905,
+              "relativeDuration": 0.4523809523809524
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 237,
+              "end": 242,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9404761904761905,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.059523809523809534
+            }
+          ]
+        },
+        {
+          "cueIndex": 4,
+          "text": "jij",
+          "candidate": "jij",
+          "mouthType": "sign cue",
+          "cueStatus": "unaligned",
+          "cueStartMs": 4240,
+          "cueEndMs": 4550,
+          "elanStart": 255,
+          "elanEnd": 273,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            }
+          ]
+        },
+        {
+          "cueIndex": 5,
+          "text": "zien",
+          "candidate": "zien",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 4630,
+          "cueEndMs": 4870,
+          "elanStart": 278,
+          "elanEnd": 292,
+          "mouthingStartFrame": 288,
+          "mouthingEndFrame": 307,
+          "segments": [
+            {
+              "phoneme": "z",
+              "viseme": "sz",
+              "start": 288,
+              "end": 293,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.2631578947368421,
+              "relativeDuration": 0.2631578947368421
+            },
+            {
+              "phoneme": "i",
+              "viseme": "ih",
+              "start": 293,
+              "end": 300,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.2631578947368421,
+              "relativeEnd": 0.631578947368421,
+              "relativeDuration": 0.3684210526315789
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 300,
+              "end": 307,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.631578947368421,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.368421052631579
+            }
+          ]
+        },
+        {
+          "cueIndex": 6,
+          "text": "willen",
+          "candidate": "willen",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 4920,
+          "cueEndMs": 5100,
+          "elanStart": 295,
+          "elanEnd": 306,
+          "mouthingStartFrame": 290,
+          "mouthingEndFrame": 321,
+          "segments": [
+            {
+              "phoneme": "ʋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 290,
+              "end": 319,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.9354838709677419,
+              "relativeDuration": 0.9354838709677419
+            },
+            {
+              "phoneme": "l",
+              "viseme": "l",
+              "start": 319,
+              "end": 321,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9354838709677419,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.06451612903225812
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "skipped": true,
+              "skippedReason": "alignment"
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "alignment"
+            }
+          ]
+        },
+        {
+          "cueIndex": 7,
+          "text": "jij",
+          "candidate": "jij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 5180,
+          "cueEndMs": 5560,
+          "elanStart": 311,
+          "elanEnd": 334,
+          "mouthingStartFrame": 302,
+          "mouthingEndFrame": 348,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "start": 302,
+              "end": 336,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.7391304347826086,
+              "relativeDuration": 0.7391304347826086
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 336,
+              "end": 348,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.7391304347826086,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.26086956521739135
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "skipped": true,
+              "skippedReason": "alignment"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5596_M20240925_1962\\M20240925_1962.mp4",
+    "landmarks": "D:\\videoDataZNN\\5596_M20240925_1962\\M20240925_1962_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5596_M20240925_1962\\M20240925_1962_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 1850,
+        "endMs": 2420,
+        "text": "Oh",
+        "mouthType": "sign cue",
+        "candidate": "oh"
+      },
+      {
+        "startMs": 2510,
+        "endMs": 2880,
+        "text": "jij",
+        "mouthType": "sign cue",
+        "candidate": "jij"
+      },
+      {
+        "startMs": 2960,
+        "endMs": 3930,
+        "text": "boos",
+        "mouthType": "sign cue",
+        "candidate": "boos"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1962": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "Oh",
+          "candidate": "oh",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 1850,
+          "cueEndMs": 2420,
+          "elanStart": 111,
+          "elanEnd": 146,
+          "mouthingStartFrame": 113,
+          "mouthingEndFrame": 161,
+          "segments": [
+            {
+              "phoneme": "ɔ",
+              "viseme": "oh",
+              "start": 113,
+              "end": 161,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 1.0,
+              "relativeDuration": 1.0
+            },
+            {
+              "phoneme": "h",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "jij",
+          "candidate": "jij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2510,
+          "cueEndMs": 2880,
+          "elanStart": 151,
+          "elanEnd": 173,
+          "mouthingStartFrame": 165,
+          "mouthingEndFrame": 187,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "start": 165,
+              "end": 168,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.13636363636363635,
+              "relativeDuration": 0.13636363636363635
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 168,
+              "end": 177,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.13636363636363635,
+              "relativeEnd": 0.5454545454545454,
+              "relativeDuration": 0.40909090909090906
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 177,
+              "end": 187,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.5454545454545454,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.4545454545454546
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "text": "boos",
+          "candidate": "boos",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2960,
+          "cueEndMs": 3930,
+          "elanStart": 178,
+          "elanEnd": 236,
+          "mouthingStartFrame": 173,
+          "mouthingEndFrame": 223,
+          "segments": [
+            {
+              "phoneme": "b",
+              "viseme": "bp",
+              "start": 173,
+              "end": 185,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.24,
+              "relativeDuration": 0.24
+            },
+            {
+              "phoneme": "oː",
+              "viseme": "oh",
+              "start": 185,
+              "end": 218,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.24,
+              "relativeEnd": 0.9,
+              "relativeDuration": 0.66
+            },
+            {
+              "phoneme": "s",
+              "viseme": "sz",
+              "start": 218,
+              "end": 223,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.09999999999999998
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

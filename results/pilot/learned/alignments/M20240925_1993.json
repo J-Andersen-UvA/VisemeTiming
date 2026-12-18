@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5627_M20240925_1993\\M20240925_1993.mp4",
+    "landmarks": "D:\\videoDataZNN\\5627_M20240925_1993\\M20240925_1993_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5627_M20240925_1993\\M20240925_1993_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 1936,
+        "endMs": 2318,
+        "text": "jouw",
+        "mouthType": "sign cue",
+        "candidate": "jouw"
+      },
+      {
+        "startMs": 2382,
+        "endMs": 2986,
+        "text": "mening",
+        "mouthType": "sign cue",
+        "candidate": "mening"
+      },
+      {
+        "startMs": 3045,
+        "endMs": 3241,
+        "text": "jij",
+        "mouthType": "sign cue",
+        "candidate": "jij"
+      },
+      {
+        "startMs": 3282,
+        "endMs": 3518,
+        "text": "wat",
+        "mouthType": "sign cue",
+        "candidate": "wat"
+      },
+      {
+        "startMs": 3573,
+        "endMs": 4045,
+        "text": "(algemeen vraaggebaar)",
+        "mouthType": "sign cue",
+        "candidate": ""
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1993": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "jouw",
+          "candidate": "jouw",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 1936,
+          "cueEndMs": 2318,
+          "elanStart": 117,
+          "elanEnd": 139,
+          "mouthingStartFrame": 132,
+          "mouthingEndFrame": 153,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "start": 132,
+              "end": 139,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.3333333333333333,
+              "relativeDuration": 0.3333333333333333
+            },
+            {
+              "phoneme": "ʌ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ʊ",
+              "viseme": "oe",
+              "start": 139,
+              "end": 153,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.3333333333333333,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.6666666666666667
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "mening",
+          "candidate": "mening",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2382,
+          "cueEndMs": 2986,
+          "elanStart": 143,
+          "elanEnd": 179,
+          "mouthingStartFrame": 129,
+          "mouthingEndFrame": 187,
+          "segments": [
+            {
+              "phoneme": "m",
+              "viseme": "m",
+              "start": 129,
+              "end": 137,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.13793103448275862,
+              "relativeDuration": 0.13793103448275862
+            },
+            {
+              "phoneme": "eː",
+              "viseme": "eh",
+              "start": 137,
+              "end": 149,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.13793103448275862,
+              "relativeEnd": 0.3448275862068966,
+              "relativeDuration": 0.20689655172413796
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 149,
+              "end": 153,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.3448275862068966,
+              "relativeEnd": 0.41379310344827586,
+              "relativeDuration": 0.06896551724137928
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 153,
+              "end": 187,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.41379310344827586,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.5862068965517242
+            },
+            {
+              "phoneme": "ŋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "text": "jij",
+          "candidate": "jij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3045,
+          "cueEndMs": 3241,
+          "elanStart": 183,
+          "elanEnd": 195,
+          "mouthingStartFrame": 170,
+          "mouthingEndFrame": 192,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "start": 170,
+              "end": 182,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.5454545454545454,
+              "relativeDuration": 0.5454545454545454
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 182,
+              "end": 189,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.5454545454545454,
+              "relativeEnd": 0.8636363636363636,
+              "relativeDuration": 0.31818181818181823
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 189,
+              "end": 192,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8636363636363636,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.13636363636363635
+            }
+          ]
+        },
+        {
+          "cueIndex": 4,
+          "text": "wat",
+          "candidate": "wat",
+          "mouthType": "sign cue",
+          "cueStatus": "unaligned",
+          "cueStartMs": 3282,
+          "cueEndMs": 3518,
+          "elanStart": 197,
+          "elanEnd": 211,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": [
+            {
+              "phoneme": "ʋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɑ",
+              "viseme": "aa",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "t",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            }
+          ]
+        },
+        {
+          "cueIndex": 5,
+          "text": "(algemeen vraaggebaar)",
+          "candidate": "",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 3573,
+          "cueEndMs": 4045,
+          "elanStart": 215,
+          "elanEnd": 243,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        }
+      ]
+    }
+  }
+}
