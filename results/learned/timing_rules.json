@@ -6,7 +6,7 @@
   "minimumSamples": 20,
   "minimumDistinctWords": 5,
   "minimumContextDates": 2,
-  "trainingMouthings": 2996,
+  "trainingMouthings": 3023,
   "trainingDates": [
     "20240925",
     "20241106",
@@ -15,32 +15,34 @@
     "20241210",
     "20241216",
     "20250204",
-    "20250428"
+    "20250428",
+    "20250605"
   ],
   "holdoutDates": [
-    "20241113"
+    "20241113",
+    "20250522"
   ],
-  "heldOutMouthings": 583,
+  "heldOutMouthings": 594,
   "heldOutMeanAbsoluteShareError": {
-    "equal": 0.18994729360815643,
-    "base": 0.17788901730245815,
-    "context": 0.17087807572430408
+    "equal": 0.18940475704483659,
+    "base": 0.177451527363702,
+    "context": 0.17042634274629562
   },
   "signerIdsAvailable": false,
   "validationNote": "Held out recording dates. A signer may occur on more than one date.",
   "defaultWeight": 1.0,
   "baseWeights": {
     "aa": {
-      "weight": 0.9666295884315906,
-      "samples": 844
+      "weight": 0.967741935483871,
+      "samples": 851
     },
     "bp": {
-      "weight": 0.8108108108108105,
-      "samples": 467
+      "weight": 0.7987341772151897,
+      "samples": 472
     },
     "eh": {
       "weight": 1.0,
-      "samples": 1080
+      "samples": 1092
     },
     "eu": {
       "weight": 0.26871657754010697,
@@ -48,39 +50,39 @@
     },
     "fv": {
       "weight": 0.7304369918699186,
-      "samples": 258
+      "samples": 262
     },
     "ih": {
       "weight": 0.6666666666666666,
-      "samples": 1650
+      "samples": 1668
     },
     "l": {
       "weight": 0.6250000000000001,
-      "samples": 464
+      "samples": 470
     },
     "m": {
-      "weight": 1.0,
-      "samples": 390
+      "weight": 1.0232558139534884,
+      "samples": 393
     },
     "oe": {
-      "weight": 1.4316770186335406,
-      "samples": 256
+      "weight": 1.4193548387096775,
+      "samples": 259
     },
     "oh": {
-      "weight": 1.1875,
-      "samples": 553
+      "weight": 1.2,
+      "samples": 560
     },
     "schwa": {
-      "weight": 1.0440891472868215,
-      "samples": 876
+      "weight": 1.0416666666666663,
+      "samples": 885
     },
     "sz": {
-      "weight": 0.5901702786377709,
-      "samples": 758
+      "weight": 0.5882352941176472,
+      "samples": 768
     },
     "tdn": {
-      "weight": 0.6191683569979716,
-      "samples": 2056
+      "weight": 0.6206896551724138,
+      "samples": 2066
     },
     "uu": {
       "weight": 1.7272727272727273,
@@ -93,154 +95,154 @@
       "previousViseme": null,
       "viseme": "aa",
       "nextViseme": "bp",
-      "multiplier": 0.5659876225993762,
-      "samples": 44,
-      "distinctWords": 21,
-      "recordingDates": 8,
-      "ratioP25": 0.24968549105790944,
-      "ratioP75": 1.2225997836680145
+      "multiplier": 0.6728682170542636,
+      "samples": 47,
+      "distinctWords": 22,
+      "recordingDates": 9,
+      "ratioP25": 0.25606725146198817,
+      "ratioP75": 1.2543868563685634
     },
     {
       "previousViseme": null,
       "viseme": "aa",
       "nextViseme": "l",
-      "multiplier": 0.5335440695882447,
-      "samples": 66,
+      "multiplier": 0.5398009950248756,
+      "samples": 67,
       "distinctWords": 24,
       "recordingDates": 8,
-      "ratioP25": 0.29389842033685537,
-      "ratioP75": 1.4920996724794193
+      "ratioP25": 0.30008417508417506,
+      "ratioP75": 1.5102564102564102
     },
     {
       "previousViseme": null,
       "viseme": "aa",
       "nextViseme": "m",
-      "multiplier": 0.8621020329881091,
+      "multiplier": 0.8611111111111113,
       "samples": 57,
       "distinctWords": 15,
       "recordingDates": 8,
-      "ratioP25": 0.32328826237054087,
-      "ratioP75": 1.2842347525891835
+      "ratioP25": 0.32291666666666663,
+      "ratioP75": 1.2827586206896557
     },
     {
       "previousViseme": null,
       "viseme": "aa",
       "nextViseme": "sz",
-      "multiplier": 1.031668584579977,
+      "multiplier": 1.0304827586206895,
       "samples": 44,
       "distinctWords": 23,
       "recordingDates": 8,
-      "ratioP25": 0.2830072880705793,
-      "ratioP75": 1.5533246560611964
+      "ratioP25": 0.28268199233716484,
+      "ratioP75": 1.5515392254220455
     },
     {
       "previousViseme": null,
       "viseme": "aa",
       "nextViseme": "tdn",
-      "multiplier": 0.7783317411034153,
+      "multiplier": 0.777437106918239,
       "samples": 262,
       "distinctWords": 78,
       "recordingDates": 8,
-      "ratioP25": 0.31832239250967675,
-      "ratioP75": 1.4107124176169055
+      "ratioP25": 0.31795650470219433,
+      "ratioP75": 1.409090909090909
     },
     {
       "previousViseme": null,
       "viseme": "bp",
       "nextViseme": "aa",
-      "multiplier": 0.8505747126436786,
+      "multiplier": 0.8634351603912784,
       "samples": 99,
       "distinctWords": 35,
       "recordingDates": 8,
-      "ratioP25": 0.4134207240948816,
-      "ratioP75": 1.6194678492239474
+      "ratioP25": 0.41967152786433776,
+      "ratioP75": 1.6439537425197048
     },
     {
       "previousViseme": null,
       "viseme": "bp",
       "nextViseme": "eh",
-      "multiplier": 1.3080808080808084,
-      "samples": 77,
+      "multiplier": 1.3267427702964203,
+      "samples": 78,
       "distinctWords": 34,
       "recordingDates": 8,
-      "ratioP25": 0.7007575757575759,
-      "ratioP75": 1.752631578947369
+      "ratioP25": 0.710776058438499,
+      "ratioP75": 1.778232319019708
     },
     {
       "previousViseme": null,
       "viseme": "bp",
       "nextViseme": "eu",
-      "multiplier": 0.516279069767442,
+      "multiplier": 0.524085062470055,
       "samples": 21,
       "distinctWords": 8,
       "recordingDates": 8,
-      "ratioP25": 0.3854166666666668,
-      "ratioP75": 1.644444444444445
+      "ratioP25": 0.39124405705229803,
+      "ratioP75": 1.6693079767564716
     },
     {
       "previousViseme": null,
       "viseme": "bp",
       "nextViseme": "ih",
-      "multiplier": 0.9418181818181821,
+      "multiplier": 0.9560582048696155,
       "samples": 25,
       "distinctWords": 17,
       "recordingDates": 8,
-      "ratioP25": 0.4269230769230772,
-      "ratioP75": 2.3368421052631585
+      "ratioP25": 0.433378032427161,
+      "ratioP75": 2.372174493285512
     },
     {
       "previousViseme": null,
       "viseme": "bp",
       "nextViseme": "l",
-      "multiplier": 0.7589743589743593,
+      "multiplier": 0.7704498354260638,
       "samples": 25,
       "distinctWords": 14,
       "recordingDates": 6,
-      "ratioP25": 0.40155038759689937,
-      "ratioP75": 1.4388888888888896
+      "ratioP25": 0.40762171525448726,
+      "ratioP75": 1.4606444796619127
     },
     {
       "previousViseme": null,
       "viseme": "bp",
       "nextViseme": "oh",
-      "multiplier": 0.6023255813953491,
+      "multiplier": 0.6114325728817309,
       "samples": 25,
       "distinctWords": 13,
       "recordingDates": 7,
-      "ratioP25": 0.31896551724137945,
-      "ratioP75": 0.8880000000000002
+      "ratioP25": 0.3237881851467294,
+      "ratioP75": 0.9014263074484946
     },
     {
       "previousViseme": null,
       "viseme": "bp",
       "nextViseme": "schwa",
-      "multiplier": 0.9079803166452722,
+      "multiplier": 0.9217087207989442,
       "samples": 50,
       "distinctWords": 32,
       "recordingDates": 8,
-      "ratioP25": 0.3794871794871794,
-      "ratioP75": 2.122672436401784
+      "ratioP25": 0.3852249177130317,
+      "ratioP75": 2.154766639941846
     },
     {
       "previousViseme": null,
       "viseme": "eh",
       "nextViseme": "fv",
-      "multiplier": 1.1409214092140922,
-      "samples": 20,
+      "multiplier": 0.8421052631578949,
+      "samples": 23,
       "distinctWords": 5,
-      "recordingDates": 6,
-      "ratioP25": 0.24305555555555552,
-      "ratioP75": 2.1951219512195124
+      "recordingDates": 7,
+      "ratioP25": 0.23611111111111105,
+      "ratioP75": 2.010670731707317
     },
     {
       "previousViseme": null,
       "viseme": "eh",
       "nextViseme": "ih",
-      "multiplier": 1.0833333333333333,
-      "samples": 597,
+      "multiplier": 1.0769230769230769,
+      "samples": 602,
       "distinctWords": 53,
-      "recordingDates": 8,
-      "ratioP25": 0.4057971014492754,
+      "recordingDates": 9,
+      "ratioP25": 0.3999999999999999,
       "ratioP75": 1.7142857142857142
     },
     {
@@ -248,11 +250,11 @@
       "viseme": "eh",
       "nextViseme": "l",
       "multiplier": 0.6997144022847817,
-      "samples": 104,
+      "samples": 106,
       "distinctWords": 47,
-      "recordingDates": 8,
-      "ratioP25": 0.3310810810810809,
-      "ratioP75": 1.5692618806875631
+      "recordingDates": 9,
+      "ratioP25": 0.32657657657657635,
+      "ratioP75": 1.5455346650998822
     },
     {
       "previousViseme": null,
@@ -291,12 +293,12 @@
       "previousViseme": null,
       "viseme": "fv",
       "nextViseme": "eh",
-      "multiplier": 0.7685858123569795,
-      "samples": 32,
+      "multiplier": 0.8646590389016022,
+      "samples": 33,
       "distinctWords": 19,
-      "recordingDates": 8,
-      "ratioP25": 0.37893167701863356,
-      "ratioP75": 1.8124500973393902
+      "recordingDates": 9,
+      "ratioP25": 0.39115527950310564,
+      "ratioP75": 1.916660869565218
     },
     {
       "previousViseme": null,
@@ -313,12 +315,12 @@
       "previousViseme": null,
       "viseme": "fv",
       "nextViseme": "schwa",
-      "multiplier": 0.8646590389016019,
-      "samples": 59,
+      "multiplier": 0.8601556064073228,
+      "samples": 62,
       "distinctWords": 22,
       "recordingDates": 8,
-      "ratioP25": 0.5409391304347826,
-      "ratioP75": 1.5658994032395572
+      "ratioP25": 0.5376,
+      "ratioP75": 1.588269394714408
     },
     {
       "previousViseme": null,
@@ -368,34 +370,34 @@
       "previousViseme": null,
       "viseme": "ih",
       "nextViseme": "tdn",
-      "multiplier": 0.9868421052631585,
-      "samples": 137,
+      "multiplier": 0.9643512851897188,
+      "samples": 138,
       "distinctWords": 47,
       "recordingDates": 8,
-      "ratioP25": 0.4891304347826087,
-      "ratioP75": 2.3863636363636362
+      "ratioP25": 0.477545766590389,
+      "ratioP75": 2.365992239467849
     },
     {
       "previousViseme": null,
       "viseme": "l",
       "nextViseme": "aa",
-      "multiplier": 0.4913138367525097,
-      "samples": 58,
+      "multiplier": 0.49655172413793097,
+      "samples": 59,
       "distinctWords": 26,
       "recordingDates": 8,
-      "ratioP25": 0.2982558139534881,
-      "ratioP75": 1.1527272727272726
+      "ratioP25": 0.29883720930232527,
+      "ratioP75": 1.1418181818181816
     },
     {
       "previousViseme": null,
       "viseme": "l",
       "nextViseme": "eh",
-      "multiplier": 0.5887471867966991,
-      "samples": 68,
+      "multiplier": 0.5457364341085273,
+      "samples": 70,
       "distinctWords": 29,
       "recordingDates": 8,
-      "ratioP25": 0.3182608695652173,
-      "ratioP75": 1.5094339622641504
+      "ratioP25": 0.31478260869565206,
+      "ratioP75": 1.4694339622641506
     },
     {
       "previousViseme": null,
@@ -423,12 +425,12 @@
       "previousViseme": null,
       "viseme": "l",
       "nextViseme": "schwa",
-      "multiplier": 0.9302325581395355,
-      "samples": 83,
+      "multiplier": 0.9845967985502868,
+      "samples": 84,
       "distinctWords": 36,
       "recordingDates": 8,
-      "ratioP25": 0.4465116279069765,
-      "ratioP75": 2.3120879120879114
+      "ratioP25": 0.4465116279069766,
+      "ratioP75": 2.33989266547406
     },
     {
       "previousViseme": null,
@@ -445,309 +447,309 @@
       "previousViseme": null,
       "viseme": "m",
       "nextViseme": "aa",
-      "multiplier": 0.7851153039832286,
-      "samples": 108,
-      "distinctWords": 23,
+      "multiplier": 0.7881536702291418,
+      "samples": 110,
+      "distinctWords": 24,
       "recordingDates": 8,
-      "ratioP25": 0.34870689655172415,
-      "ratioP75": 1.3521825396825398
+      "ratioP25": 0.34567721130221124,
+      "ratioP75": 1.3435159787530477
     },
     {
       "previousViseme": null,
       "viseme": "m",
       "nextViseme": "eh",
-      "multiplier": 1.0,
+      "multiplier": 0.9772727272727273,
       "samples": 24,
       "distinctWords": 13,
       "recordingDates": 7,
-      "ratioP25": 0.5634171907756814,
-      "ratioP75": 1.7647058823529411
+      "ratioP25": 0.5506122546216886,
+      "ratioP75": 1.7245989304812832
     },
     {
       "previousViseme": null,
       "viseme": "m",
       "nextViseme": "oh",
-      "multiplier": 1.144346431435445,
-      "samples": 42,
+      "multiplier": 1.1457680250783697,
+      "samples": 43,
       "distinctWords": 6,
       "recordingDates": 8,
-      "ratioP25": 0.5233798195242001,
-      "ratioP75": 1.536658653846154
+      "ratioP25": 0.5130882243269446,
+      "ratioP75": 1.5261907903417338
     },
     {
       "previousViseme": null,
       "viseme": "m",
       "nextViseme": "schwa",
-      "multiplier": 1.068710359408034,
+      "multiplier": 1.044421487603306,
       "samples": 56,
       "distinctWords": 18,
       "recordingDates": 8,
-      "ratioP25": 0.5841248303934871,
-      "ratioP75": 1.5875
+      "ratioP25": 0.5708492660663623,
+      "ratioP75": 1.5514204545454546
     },
     {
       "previousViseme": null,
       "viseme": "oe",
       "nextViseme": "tdn",
-      "multiplier": 0.9374357803402213,
-      "samples": 91,
+      "multiplier": 0.9455741626794257,
+      "samples": 93,
       "distinctWords": 26,
       "recordingDates": 8,
-      "ratioP25": 0.5187379856444985,
-      "ratioP75": 1.12419009541633
+      "ratioP25": 0.530961791831357,
+      "ratioP75": 1.1327985739750446
     },
     {
       "previousViseme": null,
       "viseme": "oh",
       "nextViseme": "bp",
-      "multiplier": 1.0105263157894737,
-      "samples": 98,
+      "multiplier": 1.0000000000000002,
+      "samples": 99,
       "distinctWords": 26,
-      "recordingDates": 8,
-      "ratioP25": 0.5831441348469213,
-      "ratioP75": 1.477535301668806
+      "recordingDates": 9,
+      "ratioP25": 0.582244008714597,
+      "ratioP75": 1.4670014347202296
     },
     {
       "previousViseme": null,
       "viseme": "oh",
       "nextViseme": "fv",
-      "multiplier": 1.0705834353325172,
+      "multiplier": 1.0594315245478036,
       "samples": 24,
       "distinctWords": 8,
       "recordingDates": 7,
-      "ratioP25": 0.6050791313949209,
-      "ratioP75": 1.4051407588739289
+      "ratioP25": 0.5987762237762239,
+      "ratioP75": 1.390503875968992
     },
     {
       "previousViseme": null,
       "viseme": "oh",
       "nextViseme": "l",
-      "multiplier": 1.1781206171107994,
+      "multiplier": 1.1658485273492287,
       "samples": 24,
       "distinctWords": 13,
       "recordingDates": 6,
-      "ratioP25": 0.5132438940488476,
-      "ratioP75": 1.7977219167321288
+      "ratioP25": 0.5078976034858389,
+      "ratioP75": 1.7789956467661692
     },
     {
       "previousViseme": null,
       "viseme": "oh",
       "nextViseme": "m",
-      "multiplier": 0.8130671506352087,
+      "multiplier": 0.8045977011494253,
       "samples": 147,
       "distinctWords": 24,
       "recordingDates": 8,
-      "ratioP25": 0.2296650717703349,
-      "ratioP75": 1.271578947368421
+      "ratioP25": 0.22727272727272727,
+      "ratioP75": 1.2583333333333333
     },
     {
       "previousViseme": null,
       "viseme": "oh",
       "nextViseme": "tdn",
-      "multiplier": 1.1789473684210523,
+      "multiplier": 1.1666666666666665,
       "samples": 77,
       "distinctWords": 45,
       "recordingDates": 8,
-      "ratioP25": 0.33240997229916897,
-      "ratioP75": 1.6842105263157894
+      "ratioP25": 0.32894736842105265,
+      "ratioP75": 1.6666666666666667
     },
     {
       "previousViseme": null,
       "viseme": "schwa",
       "nextViseme": "l",
-      "multiplier": 0.5828088534472788,
+      "multiplier": 0.5841642228739006,
       "samples": 32,
       "distinctWords": 16,
       "recordingDates": 8,
-      "ratioP25": 0.24083232987752995,
-      "ratioP75": 1.3403575815477005
+      "ratioP25": 0.24139240506329165,
+      "ratioP75": 1.3434746922024627
     },
     {
       "previousViseme": null,
       "viseme": "schwa",
       "nextViseme": "sz",
-      "multiplier": 1.4558143851508123,
+      "multiplier": 1.4592000000000003,
       "samples": 27,
       "distinctWords": 17,
       "recordingDates": 8,
-      "ratioP25": 0.8935541509987468,
-      "ratioP75": 1.828759728626392
+      "ratioP25": 0.8956321839080463,
+      "ratioP75": 1.8330126582278488
     },
     {
       "previousViseme": null,
       "viseme": "schwa",
       "nextViseme": "tdn",
-      "multiplier": 0.8619953596287706,
-      "samples": 541,
+      "multiplier": 0.8618507462686571,
+      "samples": 548,
       "distinctWords": 203,
-      "recordingDates": 8,
-      "ratioP25": 0.33803739593285126,
-      "ratioP75": 1.734833428183689
+      "recordingDates": 9,
+      "ratioP25": 0.3363525091799268,
+      "ratioP75": 1.737574123989219
     },
     {
       "previousViseme": null,
       "viseme": "sz",
       "nextViseme": "aa",
-      "multiplier": 1.0543096539162113,
-      "samples": 21,
+      "multiplier": 1.1470707070707071,
+      "samples": 22,
       "distinctWords": 12,
       "recordingDates": 7,
-      "ratioP25": 0.4468816429472167,
-      "ratioP75": 1.5885245901639342
+      "ratioP25": 0.46636577708006266,
+      "ratioP75": 1.9921874999999996
     },
     {
       "previousViseme": null,
       "viseme": "sz",
       "nextViseme": "bp",
-      "multiplier": 1.2086848966023471,
-      "samples": 40,
+      "multiplier": 1.0551724137931033,
+      "samples": 41,
       "distinctWords": 19,
       "recordingDates": 8,
-      "ratioP25": 0.5131537663415651,
-      "ratioP75": 2.4951459416233503
+      "ratioP25": 0.51,
+      "ratioP75": 2.48780487804878
     },
     {
       "previousViseme": null,
       "viseme": "sz",
       "nextViseme": "eh",
-      "multiplier": 0.8620958435103512,
+      "multiplier": 0.8649316851008456,
       "samples": 46,
       "distinctWords": 16,
       "recordingDates": 7,
-      "ratioP25": 0.43750688378708574,
-      "ratioP75": 1.959180327868852
+      "ratioP25": 0.43894605116796437,
+      "ratioP75": 1.9656249999999995
     },
     {
       "previousViseme": null,
       "viseme": "sz",
       "nextViseme": "ih",
-      "multiplier": 0.741311475409836,
-      "samples": 35,
-      "distinctWords": 17,
+      "multiplier": 0.6276923076923075,
+      "samples": 39,
+      "distinctWords": 18,
       "recordingDates": 8,
-      "ratioP25": 0.4290374106767547,
-      "ratioP75": 1.588524590163934
+      "ratioP25": 0.4249999999999997,
+      "ratioP75": 1.4237499999999994
     },
     {
       "previousViseme": null,
       "viseme": "sz",
       "nextViseme": "oh",
-      "multiplier": 0.4538641686182663,
+      "multiplier": 0.45535714285714207,
       "samples": 31,
       "distinctWords": 12,
       "recordingDates": 8,
-      "ratioP25": 0.2988232303977634,
-      "ratioP75": 0.9148873676009879
+      "ratioP25": 0.2998062015503875,
+      "ratioP75": 0.9178968655207278
     },
     {
       "previousViseme": null,
       "viseme": "sz",
       "nextViseme": "schwa",
-      "multiplier": 0.5757759032309403,
+      "multiplier": 0.577669902912621,
       "samples": 39,
       "distinctWords": 17,
       "recordingDates": 8,
-      "ratioP25": 0.3647723132969033,
-      "ratioP75": 0.8825136612021859
+      "ratioP25": 0.36597222222222203,
+      "ratioP75": 0.8854166666666666
     },
     {
       "previousViseme": null,
       "viseme": "sz",
       "nextViseme": "tdn",
-      "multiplier": 0.5083278688524585,
+      "multiplier": 0.5099999999999993,
       "samples": 111,
       "distinctWords": 59,
       "recordingDates": 7,
-      "ratioP25": 0.3567213114754098,
-      "ratioP75": 0.952704812268641
+      "ratioP25": 0.35789473684210515,
+      "ratioP75": 0.9558387096774192
     },
     {
       "previousViseme": null,
       "viseme": "tdn",
       "nextViseme": "aa",
-      "multiplier": 0.9421239421239422,
+      "multiplier": 0.9398148148148149,
       "samples": 175,
       "distinctWords": 50,
       "recordingDates": 8,
-      "ratioP25": 0.4258202411131904,
-      "ratioP75": 1.8167292506915147
+      "ratioP25": 0.42477656405163844,
+      "ratioP75": 1.812276482920212
     },
     {
       "previousViseme": null,
       "viseme": "tdn",
       "nextViseme": "eh",
-      "multiplier": 0.7454167454167455,
+      "multiplier": 0.7435897435897436,
       "samples": 85,
       "distinctWords": 43,
       "recordingDates": 8,
-      "ratioP25": 0.4365053013701663,
-      "ratioP75": 1.615069615069615
+      "ratioP25": 0.43543543543543545,
+      "ratioP75": 1.6111111111111112
     },
     {
       "previousViseme": null,
       "viseme": "tdn",
       "nextViseme": "ih",
-      "multiplier": 0.6783292383292384,
+      "multiplier": 0.6766666666666667,
       "samples": 103,
       "distinctWords": 29,
       "recordingDates": 8,
-      "ratioP25": 0.35281478335561056,
-      "ratioP75": 1.9268156105365408
+      "ratioP25": 0.35195004123954277,
+      "ratioP75": 1.9220930232558138
     },
     {
       "previousViseme": null,
       "viseme": "tdn",
       "nextViseme": "oe",
-      "multiplier": 0.4522194922194923,
+      "multiplier": 0.45111111111111113,
       "samples": 47,
       "distinctWords": 16,
       "recordingDates": 8,
-      "ratioP25": 0.29706354442083827,
-      "ratioP75": 0.8788771683508525
+      "ratioP25": 0.2963354474982382,
+      "ratioP75": 0.8767230576441102
     },
     {
       "previousViseme": null,
       "viseme": "tdn",
       "nextViseme": "oh",
-      "multiplier": 0.3532964782964783,
-      "samples": 69,
+      "multiplier": 0.33720930232558144,
+      "samples": 71,
       "distinctWords": 25,
       "recordingDates": 8,
-      "ratioP25": 0.2484722484722485,
-      "ratioP75": 0.7373143894883023
+      "ratioP25": 0.24786324786324787,
+      "ratioP75": 0.706086956521739
     },
     {
       "previousViseme": null,
       "viseme": "tdn",
       "nextViseme": "schwa",
-      "multiplier": 0.7887549282898121,
+      "multiplier": 0.7868217054263567,
       "samples": 203,
       "distinctWords": 85,
       "recordingDates": 8,
-      "ratioP25": 0.4433524433524432,
-      "ratioP75": 1.5913185913185912
+      "ratioP25": 0.4422657952069715,
+      "ratioP75": 1.5874183006535947
     },
     {
       "previousViseme": null,
       "viseme": "tdn",
       "nextViseme": "sz",
-      "multiplier": 0.7185465968360708,
+      "multiplier": 0.7167854532163744,
       "samples": 36,
       "distinctWords": 26,
       "recordingDates": 7,
-      "ratioP25": 0.39690727797523884,
-      "ratioP75": 1.6683973853785177
+      "ratioP25": 0.3959344660194171,
+      "ratioP75": 1.664308176100629
     },
     {
       "previousViseme": null,
       "viseme": "tdn",
       "nextViseme": "tdn",
-      "multiplier": 0.5967585217676227,
+      "multiplier": 0.5952958783319177,
       "samples": 84,
       "distinctWords": 45,
       "recordingDates": 8,
-      "ratioP25": 0.3761445716740369,
-      "ratioP75": 1.3055146055146056
+      "ratioP25": 0.3752226487042476,
+      "ratioP75": 1.302314814814815
     },
     {
       "previousViseme": null,
@@ -764,122 +766,122 @@
       "previousViseme": "aa",
       "viseme": "bp",
       "nextViseme": null,
-      "multiplier": 0.9917721518987341,
-      "samples": 44,
-      "distinctWords": 21,
-      "recordingDates": 8,
-      "ratioP25": 0.481238116132807,
-      "ratioP75": 1.6847752247752255
+      "multiplier": 0.998415213946117,
+      "samples": 47,
+      "distinctWords": 22,
+      "recordingDates": 9,
+      "ratioP25": 0.5002987930901366,
+      "ratioP75": 1.6949896379373404
     },
     {
       "previousViseme": "aa",
       "viseme": "l",
       "nextViseme": null,
-      "multiplier": 1.4620689655172407,
-      "samples": 66,
+      "multiplier": 1.3241379310344823,
+      "samples": 67,
       "distinctWords": 24,
       "recordingDates": 8,
-      "ratioP25": 0.5411764705882354,
-      "ratioP75": 2.6624505928853752
+      "ratioP25": 0.5247311827956989,
+      "ratioP75": 2.6097496706192356
     },
     {
       "previousViseme": "aa",
       "viseme": "m",
       "nextViseme": null,
-      "multiplier": 0.875,
+      "multiplier": 0.8551136363636364,
       "samples": 57,
       "distinctWords": 15,
       "recordingDates": 8,
-      "ratioP25": 0.4375,
-      "ratioP75": 1.3658536585365852
+      "ratioP25": 0.4275568181818182,
+      "ratioP75": 1.334811529933481
     },
     {
       "previousViseme": "aa",
       "viseme": "sz",
       "nextViseme": null,
-      "multiplier": 0.7903059696875966,
+      "multiplier": 0.7929056603773583,
       "samples": 44,
       "distinctWords": 23,
       "recordingDates": 8,
-      "ratioP25": 0.5573770491803278,
-      "ratioP75": 2.401534178781317
+      "ratioP25": 0.5592105263157894,
+      "ratioP75": 2.4094339622641505
     },
     {
       "previousViseme": "aa",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 1.1215761215761213,
+      "multiplier": 1.118827160493827,
       "samples": 262,
       "distinctWords": 78,
       "recordingDates": 8,
-      "ratioP25": 0.5109679704274298,
-      "ratioP75": 2.441185527241671
+      "ratioP25": 0.5097155979508919,
+      "ratioP75": 2.4352022293807845
     },
     {
       "previousViseme": "aa",
       "viseme": "tdn",
       "nextViseme": "schwa",
-      "multiplier": 1.0347960104057665,
+      "multiplier": 1.0322597456743798,
       "samples": 24,
       "distinctWords": 13,
       "recordingDates": 7,
-      "ratioP25": 0.4977818727818727,
-      "ratioP75": 1.8643520991347076
+      "ratioP25": 0.4965618191721132,
+      "ratioP75": 1.8597826086956517
     },
     {
       "previousViseme": "aa",
       "viseme": "tdn",
       "nextViseme": "tdn",
-      "multiplier": 0.5047092547092545,
+      "multiplier": 0.503472222222222,
       "samples": 49,
       "distinctWords": 20,
       "recordingDates": 7,
-      "ratioP25": 0.35237882510609797,
-      "ratioP75": 0.7796887796887798
+      "ratioP25": 0.3515151515151516,
+      "ratioP75": 0.7777777777777779
     },
     {
       "previousViseme": "bp",
       "viseme": "aa",
       "nextViseme": null,
-      "multiplier": 0.9264380055991618,
+      "multiplier": 0.9253731343283581,
       "samples": 99,
       "distinctWords": 35,
       "recordingDates": 8,
-      "ratioP25": 0.43600227816999965,
-      "ratioP75": 1.4693112411179154
+      "ratioP25": 0.435501126126126,
+      "ratioP75": 1.4676223776223776
     },
     {
       "previousViseme": "bp",
       "viseme": "aa",
       "nextViseme": "tdn",
-      "multiplier": 0.9264380055991618,
+      "multiplier": 0.9253731343283581,
       "samples": 27,
       "distinctWords": 15,
       "recordingDates": 7,
-      "ratioP25": 0.40864711750787697,
-      "ratioP75": 1.8104142692750287
+      "ratioP25": 0.4081774081774081,
+      "ratioP75": 1.8083333333333331
     },
     {
       "previousViseme": "bp",
       "viseme": "eh",
       "nextViseme": null,
-      "multiplier": 0.7499999999999998,
-      "samples": 77,
+      "multiplier": 0.7578124999999999,
+      "samples": 78,
       "distinctWords": 34,
       "recordingDates": 8,
-      "ratioP25": 0.30303030303030304,
-      "ratioP75": 1.1739130434782614
+      "ratioP25": 0.3083538083538083,
+      "ratioP75": 1.1661490683229818
     },
     {
       "previousViseme": "bp",
       "viseme": "eh",
       "nextViseme": "l",
-      "multiplier": 0.5000000000000002,
-      "samples": 27,
+      "multiplier": 0.588709677419355,
+      "samples": 28,
       "distinctWords": 10,
       "recordingDates": 7,
-      "ratioP25": 0.32882882882882863,
-      "ratioP75": 1.4517073170731707
+      "ratioP25": 0.3310810810810809,
+      "ratioP75": 1.4458536585365855
     },
     {
       "previousViseme": "bp",
@@ -918,56 +920,56 @@
       "previousViseme": "bp",
       "viseme": "oh",
       "nextViseme": null,
-      "multiplier": 1.1439920556107248,
+      "multiplier": 1.1320754716981132,
       "samples": 25,
       "distinctWords": 13,
       "recordingDates": 7,
-      "ratioP25": 0.6736842105263157,
-      "ratioP75": 1.5603715170278638
+      "ratioP25": 0.6666666666666665,
+      "ratioP75": 1.5441176470588236
     },
     {
       "previousViseme": "bp",
       "viseme": "schwa",
       "nextViseme": null,
-      "multiplier": 0.5462393533418158,
+      "multiplier": 0.547509677419355,
       "samples": 50,
       "distinctWords": 32,
       "recordingDates": 8,
-      "ratioP25": 0.254799847278922,
-      "ratioP75": 1.5427506692843127
+      "ratioP25": 0.2553924050632916,
+      "ratioP75": 1.5463384615384623
     },
     {
       "previousViseme": "bp",
       "viseme": "schwa",
       "nextViseme": "tdn",
-      "multiplier": 0.5320959010054142,
+      "multiplier": 0.5333333333333338,
       "samples": 25,
       "distinctWords": 15,
       "recordingDates": 7,
-      "ratioP25": 0.257312047650379,
-      "ratioP75": 1.6264063389222088
+      "ratioP25": 0.25791044776119393,
+      "ratioP75": 1.6301886792452838
     },
     {
       "previousViseme": "eh",
       "viseme": "fv",
       "nextViseme": null,
-      "multiplier": 0.7605797101449279,
-      "samples": 20,
+      "multiplier": 0.7605797101449276,
+      "samples": 23,
       "distinctWords": 5,
-      "recordingDates": 6,
+      "recordingDates": 7,
       "ratioP25": 0.5342608695652173,
-      "ratioP75": 1.08901185770751
+      "ratioP75": 1.1823557312252966
     },
     {
       "previousViseme": "eh",
       "viseme": "ih",
       "nextViseme": null,
-      "multiplier": 1.08,
-      "samples": 597,
+      "multiplier": 1.0926315789473686,
+      "samples": 602,
       "distinctWords": 53,
-      "recordingDates": 8,
+      "recordingDates": 9,
       "ratioP25": 0.5625,
-      "ratioP75": 1.988372093023256
+      "ratioP75": 2.0098684210526314
     },
     {
       "previousViseme": "eh",
@@ -985,55 +987,55 @@
       "viseme": "l",
       "nextViseme": null,
       "multiplier": 1.4540092165898615,
-      "samples": 104,
+      "samples": 106,
       "distinctWords": 47,
-      "recordingDates": 8,
-      "ratioP25": 0.5689223057644107,
-      "ratioP75": 2.2874200426439226
+      "recordingDates": 9,
+      "ratioP25": 0.581298701298701,
+      "ratioP75": 2.2908315565031976
     },
     {
       "previousViseme": "eh",
       "viseme": "l",
       "nextViseme": "schwa",
-      "multiplier": 1.8522352941176465,
-      "samples": 30,
+      "multiplier": 1.9764705882352942,
+      "samples": 31,
       "distinctWords": 11,
-      "recordingDates": 7,
-      "ratioP25": 0.581298701298701,
-      "ratioP75": 2.5510121457489867
+      "recordingDates": 8,
+      "ratioP25": 0.591168831168831,
+      "ratioP75": 2.7326923076923073
     },
     {
       "previousViseme": "eh",
       "viseme": "sz",
       "nextViseme": null,
-      "multiplier": 0.8764273600904467,
+      "multiplier": 0.8793103448275863,
       "samples": 45,
       "distinctWords": 18,
       "recordingDates": 8,
-      "ratioP25": 0.44202423378474665,
-      "ratioP75": 1.4072353431508753
+      "ratioP25": 0.4434782608695648,
+      "ratioP75": 1.4118644067796609
     },
     {
       "previousViseme": "eh",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 0.9421239421239425,
+      "multiplier": 0.939814814814815,
       "samples": 113,
       "distinctWords": 38,
       "recordingDates": 8,
-      "ratioP25": 0.5209901984095535,
-      "ratioP75": 1.7000732790206479
+      "ratioP25": 0.5197132616487458,
+      "ratioP75": 1.6959064327485383
     },
     {
       "previousViseme": "eh",
       "viseme": "tdn",
       "nextViseme": "schwa",
-      "multiplier": 0.853244324942438,
+      "multiplier": 0.8511530398322849,
       "samples": 53,
       "distinctWords": 13,
       "recordingDates": 8,
-      "ratioP25": 0.4507171018798925,
-      "ratioP75": 1.1776549276549277
+      "ratioP25": 0.4496124031007751,
+      "ratioP75": 1.1747685185185186
     },
     {
       "previousViseme": "eu",
@@ -1061,78 +1063,78 @@
       "previousViseme": "fv",
       "viseme": "aa",
       "nextViseme": null,
-      "multiplier": 0.8831289118414773,
+      "multiplier": 0.8821138211382112,
       "samples": 35,
       "distinctWords": 14,
       "recordingDates": 7,
-      "ratioP25": 0.4947062247437578,
-      "ratioP75": 1.1649113055561586
+      "ratioP25": 0.4941375968992248,
+      "ratioP75": 1.163572327044025
     },
     {
       "previousViseme": "fv",
       "viseme": "aa",
       "nextViseme": "tdn",
-      "multiplier": 0.8621020329881091,
+      "multiplier": 0.8611111111111113,
       "samples": 23,
       "distinctWords": 6,
       "recordingDates": 7,
-      "ratioP25": 0.44712795216847073,
-      "ratioP75": 1.1478191956847423
+      "ratioP25": 0.4466140119935645,
+      "ratioP75": 1.1464998632759091
     },
     {
       "previousViseme": "fv",
       "viseme": "eh",
       "nextViseme": null,
-      "multiplier": 1.2450592885375495,
-      "samples": 32,
+      "multiplier": 1.2173913043478262,
+      "samples": 33,
       "distinctWords": 19,
-      "recordingDates": 8,
-      "ratioP25": 0.3058035714285714,
-      "ratioP75": 1.6992409867172673
+      "recordingDates": 9,
+      "ratioP25": 0.2857142857142857,
+      "ratioP75": 1.6774193548387095
     },
     {
       "previousViseme": "fv",
       "viseme": "oh",
       "nextViseme": null,
-      "multiplier": 0.848968817026893,
+      "multiplier": 0.8401253918495296,
       "samples": 20,
       "distinctWords": 10,
       "recordingDates": 7,
-      "ratioP25": 0.4527447651386532,
-      "ratioP75": 1.346759557402962
+      "ratioP25": 0.44802867383512557,
+      "ratioP75": 1.332730812013348
     },
     {
       "previousViseme": "fv",
       "viseme": "schwa",
       "nextViseme": null,
-      "multiplier": 0.7795823665893272,
-      "samples": 59,
+      "multiplier": 0.810697674418605,
+      "samples": 62,
       "distinctWords": 22,
       "recordingDates": 8,
-      "ratioP25": 0.3218596396802656,
-      "ratioP75": 1.5476075821914814
+      "ratioP25": 0.33227586206896587,
+      "ratioP75": 1.5569986836331728
     },
     {
       "previousViseme": "fv",
       "viseme": "schwa",
       "nextViseme": "tdn",
-      "multiplier": 0.9823308941638411,
-      "samples": 23,
+      "multiplier": 1.008128587830081,
+      "samples": 26,
       "distinctWords": 6,
-      "recordingDates": 6,
-      "ratioP25": 0.6470533642691416,
-      "ratioP75": 1.9357281915886606
+      "recordingDates": 7,
+      "ratioP25": 0.6368372093023258,
+      "ratioP75": 1.983448275862069
     },
     {
       "previousViseme": "ih",
       "viseme": "aa",
       "nextViseme": null,
-      "multiplier": 1.712313003452244,
+      "multiplier": 1.7103448275862068,
       "samples": 23,
       "distinctWords": 10,
       "recordingDates": 7,
-      "ratioP25": 1.1095410546266837,
-      "ratioP75": 1.9089402159022413
+      "ratioP25": 1.1082657200811359,
+      "ratioP75": 1.9067460317460316
     },
     {
       "previousViseme": "ih",
@@ -1160,56 +1162,56 @@
       "previousViseme": "ih",
       "viseme": "schwa",
       "nextViseme": null,
-      "multiplier": 1.6302512711655237,
+      "multiplier": 1.6340425531914902,
       "samples": 51,
       "distinctWords": 29,
       "recordingDates": 8,
-      "ratioP25": 0.8610744244154921,
-      "ratioP75": 2.3542668961904054
+      "ratioP25": 0.8630769230769235,
+      "ratioP75": 2.359741935483872
     },
     {
       "previousViseme": "ih",
       "viseme": "sz",
       "nextViseme": null,
-      "multiplier": 0.6180335138671804,
+      "multiplier": 0.6200665188470067,
       "samples": 22,
       "distinctWords": 13,
       "recordingDates": 7,
-      "ratioP25": 0.4599156908665106,
-      "ratioP75": 1.0146501399440222
+      "ratioP25": 0.46142857142857135,
+      "ratioP75": 1.0179878048780486
     },
     {
       "previousViseme": "ih",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 1.56297059522866,
-      "samples": 137,
+      "multiplier": 1.5627489048187977,
+      "samples": 138,
       "distinctWords": 47,
       "recordingDates": 8,
-      "ratioP25": 0.7125307125307128,
-      "ratioP75": 2.58968058968059
+      "ratioP25": 0.7161690433749258,
+      "ratioP75": 2.5947580645161286
     },
     {
       "previousViseme": "l",
       "viseme": "aa",
       "nextViseme": null,
-      "multiplier": 1.43299401878663,
-      "samples": 58,
+      "multiplier": 1.4208333333333334,
+      "samples": 59,
       "distinctWords": 26,
       "recordingDates": 8,
-      "ratioP25": 0.43105101649405453,
-      "ratioP75": 1.9586353205607039
+      "ratioP25": 0.4305555555555557,
+      "ratioP75": 1.9548732943469784
     },
     {
       "previousViseme": "l",
       "viseme": "eh",
       "nextViseme": null,
-      "multiplier": 0.835548172757475,
-      "samples": 68,
+      "multiplier": 0.9285714285714285,
+      "samples": 70,
       "distinctWords": 29,
       "recordingDates": 8,
-      "ratioP25": 0.27019230769230795,
-      "ratioP75": 1.8560253699788583
+      "ratioP25": 0.2774597495527732,
+      "ratioP75": 1.858985200845666
     },
     {
       "previousViseme": "l",
@@ -1237,45 +1239,45 @@
       "previousViseme": "l",
       "viseme": "schwa",
       "nextViseme": null,
-      "multiplier": 0.6682134570765662,
-      "samples": 83,
+      "multiplier": 0.6659182036888536,
+      "samples": 84,
       "distinctWords": 36,
       "recordingDates": 8,
-      "ratioP25": 0.314943249514015,
-      "ratioP75": 1.390014162171935
+      "ratioP25": 0.30624078624078593,
+      "ratioP75": 1.3480519480519486
     },
     {
       "previousViseme": "l",
       "viseme": "schwa",
       "nextViseme": "tdn",
-      "multiplier": 0.4788863109048725,
-      "samples": 61,
+      "multiplier": 0.48000000000000015,
+      "samples": 62,
       "distinctWords": 28,
       "recordingDates": 8,
-      "ratioP25": 0.25540603248259874,
-      "ratioP75": 1.1831308857649794
+      "ratioP25": 0.2559999999999999,
+      "ratioP75": 1.1446016381236044
     },
     {
       "previousViseme": "l",
       "viseme": "sz",
       "nextViseme": null,
-      "multiplier": 1.0945623260129909,
+      "multiplier": 1.0981628599801385,
       "samples": 26,
       "distinctWords": 9,
       "recordingDates": 7,
-      "ratioP25": 0.47377049180327896,
-      "ratioP75": 2.6053795159052364
+      "ratioP25": 0.47532894736842124,
+      "ratioP75": 2.6139498432601873
     },
     {
       "previousViseme": "m",
       "viseme": "aa",
       "nextViseme": null,
-      "multiplier": 1.0770713463751438,
-      "samples": 108,
-      "distinctWords": 23,
+      "multiplier": 1.05,
+      "samples": 110,
+      "distinctWords": 24,
       "recordingDates": 8,
-      "ratioP25": 0.6896816263904872,
-      "ratioP75": 1.6884478899320452
+      "ratioP25": 0.6888888888888888,
+      "ratioP75": 1.6700447269303202
     },
     {
       "previousViseme": "m",
@@ -1292,56 +1294,56 @@
       "previousViseme": "m",
       "viseme": "oh",
       "nextViseme": null,
-      "multiplier": 0.5458206656927391,
-      "samples": 42,
+      "multiplier": 0.5426356589147288,
+      "samples": 43,
       "distinctWords": 6,
       "recordingDates": 8,
-      "ratioP25": 0.18801721284342932,
-      "ratioP75": 1.105263157894737
+      "ratioP25": 0.186932215234102,
+      "ratioP75": 1.1262077294685993
     },
     {
       "previousViseme": "m",
       "viseme": "schwa",
       "nextViseme": null,
-      "multiplier": 0.9493711075833438,
+      "multiplier": 0.9515789473684215,
       "samples": 56,
       "distinctWords": 18,
       "recordingDates": 8,
-      "ratioP25": 0.47670955494621403,
-      "ratioP75": 1.54479455130604
+      "ratioP25": 0.47781818181818203,
+      "ratioP75": 1.5483870967741937
     },
     {
       "previousViseme": "m",
       "viseme": "schwa",
       "nextViseme": "tdn",
-      "multiplier": 0.9194617169373552,
+      "multiplier": 0.9216000000000003,
       "samples": 47,
       "distinctWords": 10,
       "recordingDates": 8,
-      "ratioP25": 0.4516079767394051,
-      "ratioP75": 1.5003044682284261
+      "ratioP25": 0.4526582278481015,
+      "ratioP75": 1.503793548387097
     },
     {
       "previousViseme": "oe",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 1.0200439674123885,
-      "samples": 91,
+      "multiplier": 0.9398148148148147,
+      "samples": 93,
       "distinctWords": 26,
       "recordingDates": 8,
-      "ratioP25": 0.4946150696150695,
-      "ratioP75": 1.9135535829084218
+      "ratioP25": 0.47154471544715487,
+      "ratioP75": 1.8709677419354835
     },
     {
       "previousViseme": "oh",
       "viseme": "bp",
       "nextViseme": null,
-      "multiplier": 0.9750365497076028,
-      "samples": 98,
+      "multiplier": 0.9884060388689636,
+      "samples": 99,
       "distinctWords": 26,
-      "recordingDates": 8,
-      "ratioP25": 0.5415266106442578,
-      "ratioP75": 1.5089414040906584
+      "recordingDates": 9,
+      "ratioP25": 0.533853362696469,
+      "ratioP75": 1.531237105544649
     },
     {
       "previousViseme": "oh",
@@ -1369,34 +1371,34 @@
       "previousViseme": "oh",
       "viseme": "m",
       "nextViseme": null,
-      "multiplier": 1.0465116279069768,
+      "multiplier": 1.0227272727272727,
       "samples": 147,
       "distinctWords": 24,
       "recordingDates": 8,
-      "ratioP25": 0.5419580419580419,
-      "ratioP75": 1.5292307692307694
+      "ratioP25": 0.5296408137317228,
+      "ratioP75": 1.4944755244755243
     },
     {
       "previousViseme": "oh",
       "viseme": "m",
       "nextViseme": "schwa",
-      "multiplier": 1.1010101010101012,
+      "multiplier": 1.0759871441689626,
       "samples": 38,
       "distinctWords": 8,
       "recordingDates": 8,
-      "ratioP25": 0.6105518917042694,
-      "ratioP75": 1.533846153846154
+      "ratioP25": 0.5966757123473541,
+      "ratioP75": 1.498986013986014
     },
     {
       "previousViseme": "oh",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 0.8721375921375925,
+      "multiplier": 0.8700000000000002,
       "samples": 77,
       "distinctWords": 45,
       "recordingDates": 8,
-      "ratioP25": 0.41769041769041765,
-      "ratioP75": 1.7442751842751845
+      "ratioP25": 0.4166666666666666,
+      "ratioP75": 1.74
     },
     {
       "previousViseme": "schwa",
@@ -1413,56 +1415,56 @@
       "previousViseme": "schwa",
       "viseme": "sz",
       "nextViseme": null,
-      "multiplier": 0.9884153005464482,
+      "multiplier": 0.9916666666666667,
       "samples": 27,
       "distinctWords": 17,
       "recordingDates": 8,
-      "ratioP25": 0.4376393920043922,
-      "ratioP75": 1.714964729259811
+      "ratioP25": 0.4390789952675645,
+      "ratioP75": 1.72060606060606
     },
     {
       "previousViseme": "schwa",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 1.4044083609301,
-      "samples": 541,
+      "multiplier": 1.400966183574879,
+      "samples": 548,
       "distinctWords": 203,
-      "recordingDates": 8,
-      "ratioP25": 0.6961506961506958,
-      "ratioP75": 2.691782691782691
+      "recordingDates": 9,
+      "ratioP25": 0.6989734299516908,
+      "ratioP75": 2.671296296296296
     },
     {
       "previousViseme": "sz",
       "viseme": "aa",
       "nextViseme": null,
-      "multiplier": 0.4564069586407635,
-      "samples": 21,
+      "multiplier": 0.45684413005708613,
+      "samples": 22,
       "distinctWords": 12,
       "recordingDates": 7,
-      "ratioP25": 0.2675489067894131,
-      "ratioP75": 0.7698771643428693
+      "ratioP25": 0.2755825496342738,
+      "ratioP75": 0.9939721999465383
     },
     {
       "previousViseme": "sz",
       "viseme": "bp",
       "nextViseme": null,
-      "multiplier": 0.9024390243902445,
-      "samples": 40,
+      "multiplier": 0.9160836457809907,
+      "samples": 41,
       "distinctWords": 19,
       "recordingDates": 8,
-      "ratioP25": 0.48286163522012604,
-      "ratioP75": 1.3688131313131322
+      "ratioP25": 0.47244565379900144,
+      "ratioP75": 1.3657974355280225
     },
     {
       "previousViseme": "sz",
       "viseme": "bp",
       "nextViseme": "eh",
-      "multiplier": 0.9024390243902445,
-      "samples": 27,
+      "multiplier": 0.9160836457809907,
+      "samples": 28,
       "distinctWords": 9,
       "recordingDates": 8,
-      "ratioP25": 0.5150713299585828,
-      "ratioP75": 1.4812091503267981
+      "ratioP25": 0.49016236581646405,
+      "ratioP75": 1.482124545539294
     },
     {
       "previousViseme": "sz",
@@ -1490,67 +1492,67 @@
       "previousViseme": "sz",
       "viseme": "ih",
       "nextViseme": null,
-      "multiplier": 1.5882352941176467,
-      "samples": 35,
-      "distinctWords": 17,
+      "multiplier": 1.5000000000000007,
+      "samples": 39,
+      "distinctWords": 18,
       "recordingDates": 8,
       "ratioP25": 0.5200320512820512,
-      "ratioP75": 3.1702195018995356
+      "ratioP75": 2.932805314256515
     },
     {
       "previousViseme": "sz",
       "viseme": "oh",
       "nextViseme": null,
-      "multiplier": 1.331701346389229,
+      "multiplier": 1.3178294573643412,
       "samples": 31,
       "distinctWords": 12,
       "recordingDates": 8,
-      "ratioP25": 1.005710757832999,
-      "ratioP75": 1.571804929453779
+      "ratioP25": 0.9952346041055717,
+      "ratioP75": 1.5554319614386356
     },
     {
       "previousViseme": "sz",
       "viseme": "schwa",
       "nextViseme": null,
-      "multiplier": 1.7414047669268093,
+      "multiplier": 1.7454545454545463,
       "samples": 39,
       "distinctWords": 17,
       "recordingDates": 8,
-      "ratioP25": 0.3293317050269683,
-      "ratioP75": 2.479423617047259
+      "ratioP25": 0.3300975927130776,
+      "ratioP75": 2.4851897184822533
     },
     {
       "previousViseme": "sz",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 0.6729456729456728,
+      "multiplier": 0.6712962962962961,
       "samples": 111,
       "distinctWords": 59,
       "recordingDates": 7,
-      "ratioP25": 0.41254495602321684,
-      "ratioP75": 1.3300573300573302
+      "ratioP25": 0.4115338164251207,
+      "ratioP75": 1.3267973856209152
     },
     {
       "previousViseme": "tdn",
       "viseme": "aa",
       "nextViseme": null,
-      "multiplier": 1.2069428461833525,
+      "multiplier": 1.2055555555555553,
       "samples": 175,
       "distinctWords": 50,
       "recordingDates": 8,
-      "ratioP25": 0.6996915193714812,
-      "ratioP75": 1.8994054468738015
+      "ratioP25": 0.698887276245767,
+      "ratioP75": 1.8972222222222224
     },
     {
       "previousViseme": "tdn",
       "viseme": "aa",
       "nextViseme": "tdn",
-      "multiplier": 0.965554276946682,
+      "multiplier": 0.9644444444444444,
       "samples": 49,
       "distinctWords": 11,
       "recordingDates": 8,
-      "ratioP25": 0.47023747253896847,
-      "ratioP75": 1.4897123130034522
+      "ratioP25": 0.4696969696969696,
+      "ratioP75": 1.488
     },
     {
       "previousViseme": "tdn",
@@ -1578,94 +1580,94 @@
       "previousViseme": "tdn",
       "viseme": "oe",
       "nextViseme": null,
-      "multiplier": 1.0826464208242947,
+      "multiplier": 1.0920454545454543,
       "samples": 47,
       "distinctWords": 16,
       "recordingDates": 8,
-      "ratioP25": 0.7188829474179824,
-      "ratioP75": 1.6968534528986632
+      "ratioP25": 0.7251239555018625,
+      "ratioP75": 1.7115847469914454
     },
     {
       "previousViseme": "tdn",
       "viseme": "oe",
       "nextViseme": "tdn",
-      "multiplier": 0.9913931845217268,
+      "multiplier": 0.9999999999999999,
       "samples": 25,
       "distinctWords": 6,
       "recordingDates": 8,
-      "ratioP25": 0.7067968185104844,
-      "ratioP75": 1.3234387487156065
+      "ratioP25": 0.7129329004329004,
+      "ratioP75": 1.3349282296650715
     },
     {
       "previousViseme": "tdn",
       "viseme": "oh",
       "nextViseme": null,
-      "multiplier": 1.4035087719298247,
-      "samples": 69,
+      "multiplier": 1.3888888888888888,
+      "samples": 71,
       "distinctWords": 25,
       "recordingDates": 8,
-      "ratioP25": 0.9858793324775355,
-      "ratioP75": 1.5680580762250453
+      "ratioP25": 0.9819909245604086,
+      "ratioP75": 1.5517241379310345
     },
     {
       "previousViseme": "tdn",
       "viseme": "schwa",
       "nextViseme": null,
-      "multiplier": 1.2770301624129934,
+      "multiplier": 1.2800000000000007,
       "samples": 203,
       "distinctWords": 85,
       "recordingDates": 8,
-      "ratioP25": 0.7325015370668726,
-      "ratioP75": 2.085597001606283
+      "ratioP25": 0.7342050290135398,
+      "ratioP75": 2.0904472271914143
     },
     {
       "previousViseme": "tdn",
       "viseme": "schwa",
       "nextViseme": "tdn",
-      "multiplier": 1.1359628770301626,
+      "multiplier": 1.138604651162791,
       "samples": 129,
       "distinctWords": 45,
       "recordingDates": 8,
-      "ratioP25": 0.6572949365360994,
-      "ratioP75": 1.91554524361949
+      "ratioP25": 0.6588235294117648,
+      "ratioP75": 1.9200000000000006
     },
     {
       "previousViseme": "tdn",
       "viseme": "sz",
       "nextViseme": null,
-      "multiplier": 0.7064004522328999,
+      "multiplier": 0.7087241379310343,
       "samples": 36,
       "distinctWords": 26,
       "recordingDates": 7,
-      "ratioP25": 0.46954918032786885,
-      "ratioP75": 1.6721311475409835
+      "ratioP25": 0.4710937499999999,
+      "ratioP75": 1.6776315789473681
     },
     {
       "previousViseme": "tdn",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 0.5633963773498656,
+      "multiplier": 0.5620155038759689,
       "samples": 84,
       "distinctWords": 45,
       "recordingDates": 8,
-      "ratioP25": 0.3929006611933441,
-      "ratioP75": 1.0734364087985508
+      "ratioP25": 0.3919376693766937,
+      "ratioP75": 1.0708054372083584
     },
     {
       "previousViseme": "uu",
       "viseme": "tdn",
       "nextViseme": null,
-      "multiplier": 1.5159403790548924,
+      "multiplier": 1.5122248389101496,
       "samples": 26,
       "distinctWords": 15,
       "recordingDates": 7,
-      "ratioP25": 0.6045695858195856,
-      "ratioP75": 2.1256697281269465
+      "ratioP25": 0.6030877976190474,
+      "ratioP75": 2.1204597533031055
     }
   ],
   "recordingsSelected": 4071,
-  "recordingsProcessed": 1938,
-  "recordingsWaitingForLandmarks": 2132,
+  "recordingsProcessed": 1963,
+  "recordingsWaitingForLandmarks": 2105,
   "recordingIds": [
     "M20240925_1819",
     "M20240925_1822",
@@ -3604,11 +3606,44 @@
     "M20250428_7876",
     "M20250428_7877",
     "M20250428_7879",
-    "M20250428_7880"
+    "M20250428_7880",
+    "M20250428_7882",
+    "M20250428_7883",
+    "M20250428_7885",
+    "M20250428_7887",
+    "M20250428_7889",
+    "M20250428_7890",
+    "M20250428_7892",
+    "M20250428_7893",
+    "M20250428_7894",
+    "M20250428_7896",
+    "M20250428_7897",
+    "M20250428_7899",
+    "M20250428_7900",
+    "M20250522_8328",
+    "M20250522_8329",
+    "M20250522_8330",
+    "M20250522_8331",
+    "M20250522_8332",
+    "M20250522_8333",
+    "M20250522_8334",
+    "M20250522_8335",
+    "M20250522_8341",
+    "M20250522_8342",
+    "M20250605_9099",
+    "M20250605_9103"
   ],
   "failedRecordings": [
     {
       "recordingId": "M20241108_6057",
+      "error": "Expected one matching Gebaar-voor-gebaar SRT, found 0."
+    },
+    {
+      "recordingId": "M20250522_8339",
+      "error": "Expected one matching Gebaar-voor-gebaar SRT, found 0."
+    },
+    {
+      "recordingId": "M20250522_8340",
       "error": "Expected one matching Gebaar-voor-gebaar SRT, found 0."
     }
   ]
