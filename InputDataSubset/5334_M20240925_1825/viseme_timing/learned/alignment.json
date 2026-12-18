@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5334_M20240925_1825\\M20240925_1825.mp4",
+    "landmarks": "D:\\videoDataZNN\\5334_M20240925_1825\\M20240925_1825_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5334_M20240925_1825\\M20240925_1825_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 2686,
+        "endMs": 3009,
+        "text": "kom",
+        "mouthType": "sign cue",
+        "candidate": "kom"
+      },
+      {
+        "startMs": 3259,
+        "endMs": 3580,
+        "text": "wij (jij en ik)",
+        "mouthType": "sign cue",
+        "candidate": "wij"
+      },
+      {
+        "startMs": 3702,
+        "endMs": 4505,
+        "text": "aankleden",
+        "mouthType": "sign cue",
+        "candidate": "aankleden"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1825": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "kom",
+          "candidate": "kom",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2686,
+          "cueEndMs": 3009,
+          "elanStart": 161,
+          "elanEnd": 181,
+          "mouthingStartFrame": 153,
+          "mouthingEndFrame": 197,
+          "segments": [
+            {
+              "phoneme": "k",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɔ",
+              "viseme": "oh",
+              "start": 153,
+              "end": 192,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.8863636363636364,
+              "relativeDuration": 0.8863636363636364
+            },
+            {
+              "phoneme": "m",
+              "viseme": "m",
+              "start": 192,
+              "end": 197,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8863636363636364,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.11363636363636365
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "wij (jij en ik)",
+          "candidate": "wij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3259,
+          "cueEndMs": 3580,
+          "elanStart": 196,
+          "elanEnd": 215,
+          "mouthingStartFrame": 211,
+          "mouthingEndFrame": 230,
+          "segments": [
+            {
+              "phoneme": "ʋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 211,
+              "end": 216,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.2631578947368421,
+              "relativeDuration": 0.2631578947368421
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 216,
+              "end": 230,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.2631578947368421,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.736842105263158
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "text": "aankleden",
+          "candidate": "aankleden",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3702,
+          "cueEndMs": 4505,
+          "elanStart": 222,
+          "elanEnd": 271,
+          "mouthingStartFrame": 216,
+          "mouthingEndFrame": 266,
+          "segments": [
+            {
+              "phoneme": "aː",
+              "viseme": "aa",
+              "start": 216,
+              "end": 218,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.04,
+              "relativeDuration": 0.04
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 218,
+              "end": 225,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.04,
+              "relativeEnd": 0.18,
+              "relativeDuration": 0.13999999999999999
+            },
+            {
+              "phoneme": "k",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "l",
+              "viseme": "l",
+              "start": 225,
+              "end": 228,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.18,
+              "relativeEnd": 0.24,
+              "relativeDuration": 0.06
+            },
+            {
+              "phoneme": "eː",
+              "viseme": "eh",
+              "start": 228,
+              "end": 264,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.24,
+              "relativeEnd": 0.96,
+              "relativeDuration": 0.72
+            },
+            {
+              "phoneme": "d",
+              "viseme": "tdn",
+              "start": 264,
+              "end": 266,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.96,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.040000000000000036
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "skipped": true,
+              "skippedReason": "alignment"
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "alignment"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inputVersion": {
+    "settings": [
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\batch_znn_timing.py",
+        19747,
+        1797588209967059500
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_aligner.py",
+        12973,
+        1797522719141182400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_video_pilot.py",
+        9196,
+        1797587232713914300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\piper1-gpl\\libpiper\\install-ue57\\bin\\piper.dll",
+        1984000,
+        1794582363842714300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx",
+        63221984,
+        1794582020838238400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx.json",
+        5462,
+        1794582020974751100
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_learned_alignment.py",
+        7483,
+        1797521187850123100
+      ]
+    ],
+    "files": [
+      [
+        "D:\\videoDataZNN\\5334_M20240925_1825\\M20240925_1825.mp4",
+        2746648,
+        1797583639366353800
+      ],
+      [
+        "D:\\videoDataZNN\\5334_M20240925_1825\\M20240925_1825_face.npz",
+        2481431,
+        1797586916590354100
+      ],
+      [
+        "D:\\videoDataZNN\\5334_M20240925_1825\\M20240925_1825_Gebaar-voor-gebaar.srt",
+        128,
+        1797583639376390200
+      ]
+    ]
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5339_M20240925_1830\\M20240925_1830.mp4",
+    "landmarks": "D:\\videoDataZNN\\5339_M20240925_1830\\M20240925_1830_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5339_M20240925_1830\\M20240925_1830_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 2040,
+        "endMs": 2379,
+        "text": "jij",
+        "mouthType": "sign cue",
+        "candidate": "jij"
+      },
+      {
+        "startMs": 2640,
+        "endMs": 3201,
+        "text": "korte mouwen",
+        "mouthType": "sign cue",
+        "candidate": "korte mouwen"
+      },
+      {
+        "startMs": 3300,
+        "endMs": 3876,
+        "text": "t-shirt",
+        "mouthType": "sign cue",
+        "candidate": "t-shirt"
+      },
+      {
+        "startMs": 4063,
+        "endMs": 4455,
+        "text": "of",
+        "mouthType": "sign cue",
+        "candidate": "of"
+      },
+      {
+        "startMs": 4673,
+        "endMs": 5326,
+        "text": "lange mouwen",
+        "mouthType": "sign cue",
+        "candidate": "lange mouwen"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1830": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "jij",
+          "candidate": "jij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2040,
+          "cueEndMs": 2379,
+          "elanStart": 123,
+          "elanEnd": 143,
+          "mouthingStartFrame": 108,
+          "mouthingEndFrame": 158,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "start": 108,
+              "end": 110,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.04,
+              "relativeDuration": 0.04
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 110,
+              "end": 144,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.04,
+              "relativeEnd": 0.72,
+              "relativeDuration": 0.6799999999999999
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 144,
+              "end": 158,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.72,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.28
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "korte mouwen",
+          "candidate": "korte mouwen",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 2640,
+          "cueEndMs": 3201,
+          "elanStart": 159,
+          "elanEnd": 192,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        },
+        {
+          "cueIndex": 3,
+          "text": "t-shirt",
+          "candidate": "t-shirt",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3300,
+          "cueEndMs": 3876,
+          "elanStart": 198,
+          "elanEnd": 233,
+          "mouthingStartFrame": 199,
+          "mouthingEndFrame": 247,
+          "segments": [
+            {
+              "phoneme": "t",
+              "viseme": "tdn",
+              "start": 199,
+              "end": 209,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.20833333333333334,
+              "relativeDuration": 0.20833333333333334
+            },
+            {
+              "phoneme": "eː",
+              "viseme": "eh",
+              "start": 209,
+              "end": 237,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.20833333333333334,
+              "relativeEnd": 0.7916666666666666,
+              "relativeDuration": 0.5833333333333333
+            },
+            {
+              "phoneme": "ʃ",
+              "viseme": "shCh",
+              "start": 237,
+              "end": 240,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.7916666666666666,
+              "relativeEnd": 0.8541666666666666,
+              "relativeDuration": 0.0625
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 240,
+              "end": 242,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8541666666666666,
+              "relativeEnd": 0.8958333333333334,
+              "relativeDuration": 0.04166666666666674
+            },
+            {
+              "phoneme": "r",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "t",
+              "viseme": "tdn",
+              "start": 242,
+              "end": 247,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8958333333333334,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.10416666666666663
+            }
+          ]
+        },
+        {
+          "cueIndex": 4,
+          "text": "of",
+          "candidate": "of",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 4063,
+          "cueEndMs": 4455,
+          "elanStart": 244,
+          "elanEnd": 268,
+          "mouthingStartFrame": 240,
+          "mouthingEndFrame": 283,
+          "segments": [
+            {
+              "phoneme": "ɔ",
+              "viseme": "oh",
+              "start": 240,
+              "end": 271,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.7209302325581395,
+              "relativeDuration": 0.7209302325581395
+            },
+            {
+              "phoneme": "f",
+              "viseme": "fv",
+              "start": 271,
+              "end": 283,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.7209302325581395,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.2790697674418605
+            }
+          ]
+        },
+        {
+          "cueIndex": 5,
+          "text": "lange mouwen",
+          "candidate": "lange mouwen",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 4673,
+          "cueEndMs": 5326,
+          "elanStart": 281,
+          "elanEnd": 320,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        }
+      ]
+    }
+  },
+  "inputVersion": {
+    "settings": [
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\batch_znn_timing.py",
+        19747,
+        1797588209967059500
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_aligner.py",
+        12973,
+        1797522719141182400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_video_pilot.py",
+        9196,
+        1797587232713914300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\piper1-gpl\\libpiper\\install-ue57\\bin\\piper.dll",
+        1984000,
+        1794582363842714300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx",
+        63221984,
+        1794582020838238400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx.json",
+        5462,
+        1794582020974751100
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_learned_alignment.py",
+        7483,
+        1797521187850123100
+      ]
+    ],
+    "files": [
+      [
+        "D:\\videoDataZNN\\5339_M20240925_1830\\M20240925_1830.mp4",
+        3347342,
+        1797583639613543700
+      ],
+      [
+        "D:\\videoDataZNN\\5339_M20240925_1830\\M20240925_1830_face.npz",
+        2647214,
+        1797587019855518200
+      ],
+      [
+        "D:\\videoDataZNN\\5339_M20240925_1830\\M20240925_1830_Gebaar-voor-gebaar.srt",
+        206,
+        1797583639622215200
+      ]
+    ]
+  }
+}

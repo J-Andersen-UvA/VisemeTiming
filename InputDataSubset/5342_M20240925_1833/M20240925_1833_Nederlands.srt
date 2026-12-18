@@ -1,0 +1,4 @@
+1
+00:00:01,169 --> 00:00:06,090
+Je hebt al kleding aan. Wil je nog meer kleding aan?
+

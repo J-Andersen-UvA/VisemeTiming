@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5338_M20240925_1829\\M20240925_1829.mp4",
+    "landmarks": "D:\\videoDataZNN\\5338_M20240925_1829\\M20240925_1829_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5338_M20240925_1829\\M20240925_1829_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 1645,
+        "endMs": 2026,
+        "text": "jij",
+        "mouthType": "sign cue",
+        "candidate": "jij"
+      },
+      {
+        "startMs": 2243,
+        "endMs": 2911,
+        "text": "korte mouwen",
+        "mouthType": "sign cue",
+        "candidate": "korte mouwen"
+      },
+      {
+        "startMs": 3078,
+        "endMs": 3294,
+        "text": "of",
+        "mouthType": "sign cue",
+        "candidate": "of"
+      },
+      {
+        "startMs": 3410,
+        "endMs": 4171,
+        "text": "lange mouwen",
+        "mouthType": "sign cue",
+        "candidate": "lange mouwen"
+      },
+      {
+        "startMs": 4315,
+        "endMs": 4921,
+        "text": "aan",
+        "mouthType": "sign cue",
+        "candidate": "aan"
+      },
+      {
+        "startMs": 5078,
+        "endMs": 5405,
+        "text": "jij",
+        "mouthType": "sign cue",
+        "candidate": "jij"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1829": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "jij",
+          "candidate": "jij",
+          "mouthType": "sign cue",
+          "cueStatus": "unaligned",
+          "cueStartMs": 1645,
+          "cueEndMs": 2026,
+          "elanStart": 99,
+          "elanEnd": 122,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "korte mouwen",
+          "candidate": "korte mouwen",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 2243,
+          "cueEndMs": 2911,
+          "elanStart": 135,
+          "elanEnd": 175,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        },
+        {
+          "cueIndex": 3,
+          "text": "of",
+          "candidate": "of",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3078,
+          "cueEndMs": 3294,
+          "elanStart": 185,
+          "elanEnd": 198,
+          "mouthingStartFrame": 170,
+          "mouthingEndFrame": 206,
+          "segments": [
+            {
+              "phoneme": "ɔ",
+              "viseme": "oh",
+              "start": 170,
+              "end": 197,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.75,
+              "relativeDuration": 0.75
+            },
+            {
+              "phoneme": "f",
+              "viseme": "fv",
+              "start": 197,
+              "end": 206,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.75,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.25
+            }
+          ]
+        },
+        {
+          "cueIndex": 4,
+          "text": "lange mouwen",
+          "candidate": "lange mouwen",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 3410,
+          "cueEndMs": 4171,
+          "elanStart": 205,
+          "elanEnd": 251,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        },
+        {
+          "cueIndex": 5,
+          "text": "aan",
+          "candidate": "aan",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 4315,
+          "cueEndMs": 4921,
+          "elanStart": 259,
+          "elanEnd": 295,
+          "mouthingStartFrame": 259,
+          "mouthingEndFrame": 285,
+          "segments": [
+            {
+              "phoneme": "aː",
+              "viseme": "aa",
+              "start": 259,
+              "end": 281,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.8461538461538461,
+              "relativeDuration": 0.8461538461538461
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 281,
+              "end": 285,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8461538461538461,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.15384615384615385
+            }
+          ]
+        },
+        {
+          "cueIndex": 6,
+          "text": "jij",
+          "candidate": "jij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 5078,
+          "cueEndMs": 5405,
+          "elanStart": 305,
+          "elanEnd": 324,
+          "mouthingStartFrame": 290,
+          "mouthingEndFrame": 340,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "start": 290,
+              "end": 293,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.06,
+              "relativeDuration": 0.06
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 293,
+              "end": 340,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.06,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.94
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "skipped": true,
+              "skippedReason": "alignment"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inputVersion": {
+    "settings": [
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\batch_znn_timing.py",
+        19747,
+        1797588209967059500
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_aligner.py",
+        12973,
+        1797522719141182400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_video_pilot.py",
+        9196,
+        1797587232713914300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\piper1-gpl\\libpiper\\install-ue57\\bin\\piper.dll",
+        1984000,
+        1794582363842714300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx",
+        63221984,
+        1794582020838238400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx.json",
+        5462,
+        1794582020974751100
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_learned_alignment.py",
+        7483,
+        1797521187850123100
+      ]
+    ],
+    "files": [
+      [
+        "D:\\videoDataZNN\\5338_M20240925_1829\\M20240925_1829.mp4",
+        4690188,
+        1797583639576541500
+      ],
+      [
+        "D:\\videoDataZNN\\5338_M20240925_1829\\M20240925_1829_face.npz",
+        2655368,
+        1797587006417107700
+      ],
+      [
+        "D:\\videoDataZNN\\5338_M20240925_1829\\M20240925_1829_Gebaar-voor-gebaar.srt",
+        239,
+        1797583639585582400
+      ]
+    ]
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5337_M20240925_1828\\M20240925_1828.mp4",
+    "landmarks": "D:\\videoDataZNN\\5337_M20240925_1828\\M20240925_1828_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5337_M20240925_1828\\M20240925_1828_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 1751,
+        "endMs": 2071,
+        "text": "jij",
+        "mouthType": "sign cue",
+        "candidate": "jij"
+      },
+      {
+        "startMs": 2280,
+        "endMs": 3216,
+        "text": "lange broek",
+        "mouthType": "sign cue",
+        "candidate": "lange broek"
+      },
+      {
+        "startMs": 3394,
+        "endMs": 3893,
+        "text": "korte broek",
+        "mouthType": "sign cue",
+        "candidate": "korte broek"
+      },
+      {
+        "startMs": 3983,
+        "endMs": 4464,
+        "text": "aan",
+        "mouthType": "sign cue",
+        "candidate": "aan"
+      },
+      {
+        "startMs": 4574,
+        "endMs": 5044,
+        "text": "zeg het maar",
+        "mouthType": "sign cue",
+        "candidate": "zeg het maar"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1828": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "jij",
+          "candidate": "jij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 1751,
+          "cueEndMs": 2071,
+          "elanStart": 105,
+          "elanEnd": 125,
+          "mouthingStartFrame": 91,
+          "mouthingEndFrame": 129,
+          "segments": [
+            {
+              "phoneme": "j",
+              "viseme": "ih",
+              "start": 91,
+              "end": 94,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.07894736842105263,
+              "relativeDuration": 0.07894736842105263
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 94,
+              "end": 125,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.07894736842105263,
+              "relativeEnd": 0.8947368421052632,
+              "relativeDuration": 0.8157894736842105
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 125,
+              "end": 129,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8947368421052632,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.10526315789473684
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "lange broek",
+          "candidate": "lange broek",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 2280,
+          "cueEndMs": 3216,
+          "elanStart": 137,
+          "elanEnd": 193,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        },
+        {
+          "cueIndex": 3,
+          "text": "korte broek",
+          "candidate": "korte broek",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 3394,
+          "cueEndMs": 3893,
+          "elanStart": 204,
+          "elanEnd": 234,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        },
+        {
+          "cueIndex": 4,
+          "text": "aan",
+          "candidate": "aan",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3983,
+          "cueEndMs": 4464,
+          "elanStart": 239,
+          "elanEnd": 268,
+          "mouthingStartFrame": 233,
+          "mouthingEndFrame": 269,
+          "segments": [
+            {
+              "phoneme": "aː",
+              "viseme": "aa",
+              "start": 233,
+              "end": 264,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.8611111111111112,
+              "relativeDuration": 0.8611111111111112
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 264,
+              "end": 269,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8611111111111112,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.13888888888888884
+            }
+          ]
+        },
+        {
+          "cueIndex": 5,
+          "text": "zeg het maar",
+          "candidate": "zeg het maar",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 4574,
+          "cueEndMs": 5044,
+          "elanStart": 275,
+          "elanEnd": 303,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        }
+      ]
+    }
+  },
+  "inputVersion": {
+    "settings": [
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\batch_znn_timing.py",
+        19747,
+        1797588209967059500
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_aligner.py",
+        12973,
+        1797522719141182400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_video_pilot.py",
+        9196,
+        1797587232713914300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\piper1-gpl\\libpiper\\install-ue57\\bin\\piper.dll",
+        1984000,
+        1794582363842714300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx",
+        63221984,
+        1794582020838238400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx.json",
+        5462,
+        1794582020974751100
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_learned_alignment.py",
+        7483,
+        1797521187850123100
+      ]
+    ],
+    "files": [
+      [
+        "D:\\videoDataZNN\\5337_M20240925_1828\\M20240925_1828.mp4",
+        3601227,
+        1797583639526464300
+      ],
+      [
+        "D:\\videoDataZNN\\5337_M20240925_1828\\M20240925_1828_face.npz",
+        2646461,
+        1797586991746605000
+      ],
+      [
+        "D:\\videoDataZNN\\5337_M20240925_1828\\M20240925_1828_Gebaar-voor-gebaar.srt",
+        209,
+        1797583639537637100
+      ]
+    ]
+  }
+}

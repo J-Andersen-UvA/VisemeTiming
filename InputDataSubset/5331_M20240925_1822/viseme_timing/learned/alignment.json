@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "method": "learned",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\videoDataZNN\\5331_M20240925_1822\\M20240925_1822.mp4",
+    "landmarks": "D:\\videoDataZNN\\5331_M20240925_1822\\M20240925_1822_face.npz",
+    "subtitles": "D:\\videoDataZNN\\5331_M20240925_1822\\M20240925_1822_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 3600,
+        "endMs": 4226,
+        "text": "wij (jij en ik)",
+        "mouthType": "sign cue",
+        "candidate": "wij"
+      },
+      {
+        "startMs": 4396,
+        "endMs": 4998,
+        "text": "schoenen",
+        "mouthType": "sign cue",
+        "candidate": "schoenen"
+      },
+      {
+        "startMs": 5160,
+        "endMs": 6122,
+        "text": "(schoenen) aandoen",
+        "mouthType": "sign cue",
+        "candidate": "aandoen"
+      },
+      {
+        "startMs": 6268,
+        "endMs": 6998,
+        "text": "dan",
+        "mouthType": "sign cue",
+        "candidate": "dan"
+      },
+      {
+        "startMs": 7136,
+        "endMs": 7522,
+        "text": "wij (jij en ik)",
+        "mouthType": "sign cue",
+        "candidate": "wij"
+      },
+      {
+        "startMs": 7688,
+        "endMs": 8142,
+        "text": "samen",
+        "mouthType": "sign cue",
+        "candidate": "samen"
+      },
+      {
+        "startMs": 8356,
+        "endMs": 8630,
+        "text": "school",
+        "mouthType": "sign cue",
+        "candidate": "school"
+      },
+      {
+        "startMs": 8764,
+        "endMs": 9446,
+        "text": "gaan naar",
+        "mouthType": "sign cue",
+        "candidate": "gaan naar"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1822": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "wij (jij en ik)",
+          "candidate": "wij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3600,
+          "cueEndMs": 4226,
+          "elanStart": 216,
+          "elanEnd": 254,
+          "mouthingStartFrame": 201,
+          "mouthingEndFrame": 266,
+          "segments": [
+            {
+              "phoneme": "ʋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 201,
+              "end": 254,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.8153846153846154,
+              "relativeDuration": 0.8153846153846154
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 254,
+              "end": 266,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8153846153846154,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.18461538461538463
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "schoenen",
+          "candidate": "schoenen",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 4396,
+          "cueEndMs": 4998,
+          "elanStart": 264,
+          "elanEnd": 300,
+          "mouthingStartFrame": 252,
+          "mouthingEndFrame": 304,
+          "segments": [
+            {
+              "phoneme": "s",
+              "viseme": "sz",
+              "start": 252,
+              "end": 254,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.038461538461538464,
+              "relativeDuration": 0.038461538461538464
+            },
+            {
+              "phoneme": "x",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "u",
+              "viseme": "oe",
+              "start": 254,
+              "end": 257,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.038461538461538464,
+              "relativeEnd": 0.09615384615384616,
+              "relativeDuration": 0.057692307692307696
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 257,
+              "end": 259,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.09615384615384616,
+              "relativeEnd": 0.1346153846153846,
+              "relativeDuration": 0.03846153846153845
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "start": 259,
+              "end": 297,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.1346153846153846,
+              "relativeEnd": 0.8653846153846154,
+              "relativeDuration": 0.7307692307692308
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 297,
+              "end": 304,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8653846153846154,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.13461538461538458
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "text": "(schoenen) aandoen",
+          "candidate": "aandoen",
+          "mouthType": "sign cue",
+          "cueStatus": "unaligned",
+          "cueStartMs": 5160,
+          "cueEndMs": 6122,
+          "elanStart": 310,
+          "elanEnd": 367,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": [
+            {
+              "phoneme": "aː",
+              "viseme": "aa",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "d",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "u",
+              "viseme": "oe",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "noAlignment"
+            }
+          ]
+        },
+        {
+          "cueIndex": 4,
+          "text": "dan",
+          "candidate": "dan",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 6268,
+          "cueEndMs": 6998,
+          "elanStart": 376,
+          "elanEnd": 420,
+          "mouthingStartFrame": 372,
+          "mouthingEndFrame": 429,
+          "segments": [
+            {
+              "phoneme": "d",
+              "viseme": "tdn",
+              "start": 372,
+              "end": 405,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.5789473684210527,
+              "relativeDuration": 0.5789473684210527
+            },
+            {
+              "phoneme": "ɑ",
+              "viseme": "aa",
+              "start": 405,
+              "end": 424,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.5789473684210527,
+              "relativeEnd": 0.9122807017543859,
+              "relativeDuration": 0.33333333333333326
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 424,
+              "end": 429,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9122807017543859,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.08771929824561409
+            }
+          ]
+        },
+        {
+          "cueIndex": 5,
+          "text": "wij (jij en ik)",
+          "candidate": "wij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 7136,
+          "cueEndMs": 7522,
+          "elanStart": 428,
+          "elanEnd": 451,
+          "mouthingStartFrame": 415,
+          "mouthingEndFrame": 468,
+          "segments": [
+            {
+              "phoneme": "ʋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 415,
+              "end": 453,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.7169811320754716,
+              "relativeDuration": 0.7169811320754716
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 453,
+              "end": 468,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.7169811320754716,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.28301886792452835
+            }
+          ]
+        },
+        {
+          "cueIndex": 6,
+          "text": "samen",
+          "candidate": "samen",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 7688,
+          "cueEndMs": 8142,
+          "elanStart": 461,
+          "elanEnd": 489,
+          "mouthingStartFrame": 453,
+          "mouthingEndFrame": 503,
+          "segments": [
+            {
+              "phoneme": "s",
+              "viseme": "sz",
+              "start": 453,
+              "end": 496,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.86,
+              "relativeDuration": 0.86
+            },
+            {
+              "phoneme": "aː",
+              "viseme": "aa",
+              "start": 496,
+              "end": 499,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.86,
+              "relativeEnd": 0.92,
+              "relativeDuration": 0.06000000000000005
+            },
+            {
+              "phoneme": "m",
+              "viseme": "m",
+              "start": 499,
+              "end": 503,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.92,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.07999999999999996
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "skipped": true,
+              "skippedReason": "alignment"
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "skipped": true,
+              "skippedReason": "alignment"
+            }
+          ]
+        },
+        {
+          "cueIndex": 7,
+          "text": "school",
+          "candidate": "school",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 8356,
+          "cueEndMs": 8630,
+          "elanStart": 501,
+          "elanEnd": 518,
+          "mouthingStartFrame": 487,
+          "mouthingEndFrame": 532,
+          "segments": [
+            {
+              "phoneme": "s",
+              "viseme": "sz",
+              "start": 487,
+              "end": 501,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.3111111111111111,
+              "relativeDuration": 0.3111111111111111
+            },
+            {
+              "phoneme": "x",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "oː",
+              "viseme": "oh",
+              "start": 501,
+              "end": 532,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.3111111111111111,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.6888888888888889
+            },
+            {
+              "phoneme": "l",
+              "viseme": "l",
+              "skipped": true,
+              "skippedReason": "alignment"
+            }
+          ]
+        },
+        {
+          "cueIndex": 8,
+          "text": "gaan naar",
+          "candidate": "gaan naar",
+          "mouthType": "sign cue",
+          "cueStatus": "ambiguousLabel",
+          "cueStartMs": 8764,
+          "cueEndMs": 9446,
+          "elanStart": 526,
+          "elanEnd": 567,
+          "mouthingStartFrame": null,
+          "mouthingEndFrame": null,
+          "segments": []
+        }
+      ]
+    }
+  },
+  "inputVersion": {
+    "settings": [
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\batch_znn_timing.py",
+        19747,
+        1797588209967059500
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_aligner.py",
+        12973,
+        1797522719141182400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_video_pilot.py",
+        9196,
+        1797587232713914300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\piper1-gpl\\libpiper\\install-ue57\\bin\\piper.dll",
+        1984000,
+        1794582363842714300
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx",
+        63221984,
+        1794582020838238400
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\PiperTTS\\LocalModels\\nl_NL-alex-medium\\nl_NL-alex-medium.onnx.json",
+        5462,
+        1794582020974751100
+      ],
+      [
+        "C:\\Users\\VICON\\Desktop\\Code\\VisemeTiming\\mouth_learned_alignment.py",
+        7483,
+        1797521187850123100
+      ]
+    ],
+    "files": [
+      [
+        "D:\\videoDataZNN\\5331_M20240925_1822\\M20240925_1822.mp4",
+        5367667,
+        1797583639067303000
+      ],
+      [
+        "D:\\videoDataZNN\\5331_M20240925_1822\\M20240925_1822_face.npz",
+        4148001,
+        1797586900500628500
+      ],
+      [
+        "D:\\videoDataZNN\\5331_M20240925_1822\\M20240925_1822_Gebaar-voor-gebaar.srt",
+        350,
+        1797583639077989800
+      ]
+    ]
+  }
+}
