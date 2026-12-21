@@ -1,0 +1,141 @@
+{
+  "method": "continuous",
+  "experimental": true,
+  "recording": "M20240925_1822",
+  "fps": 59.94,
+  "frameCount": 750,
+  "modelFps": 25,
+  "trainingRecordings": [
+    "M20240925_1819",
+    "M20240925_1824",
+    "M20240925_1825",
+    "M20240925_1826",
+    "M20240925_1827",
+    "M20240925_1828",
+    "M20240925_1829",
+    "M20240925_1830",
+    "M20240925_1833"
+  ],
+  "trainingFrames": {
+    "background": 773,
+    "aa": 29,
+    "eh": 211,
+    "fv": 9,
+    "ih": 24,
+    "oh": 54,
+    "sz": 9,
+    "tdn": 55
+  },
+  "segments": [
+    {
+      "start": 0,
+      "end": 144,
+      "viseme": "background"
+    },
+    {
+      "start": 144,
+      "end": 154,
+      "viseme": "eh"
+    },
+    {
+      "start": 154,
+      "end": 250,
+      "viseme": "background"
+    },
+    {
+      "start": 250,
+      "end": 264,
+      "viseme": "ih"
+    },
+    {
+      "start": 264,
+      "end": 300,
+      "viseme": "oh"
+    },
+    {
+      "start": 300,
+      "end": 307,
+      "viseme": "sz"
+    },
+    {
+      "start": 307,
+      "end": 315,
+      "viseme": "fv"
+    },
+    {
+      "start": 315,
+      "end": 353,
+      "viseme": "eh"
+    },
+    {
+      "start": 353,
+      "end": 370,
+      "viseme": "background"
+    },
+    {
+      "start": 370,
+      "end": 394,
+      "viseme": "tdn"
+    },
+    {
+      "start": 394,
+      "end": 403,
+      "viseme": "eh"
+    },
+    {
+      "start": 403,
+      "end": 413,
+      "viseme": "ih"
+    },
+    {
+      "start": 413,
+      "end": 425,
+      "viseme": "aa"
+    },
+    {
+      "start": 425,
+      "end": 437,
+      "viseme": "fv"
+    },
+    {
+      "start": 437,
+      "end": 451,
+      "viseme": "background"
+    },
+    {
+      "start": 451,
+      "end": 463,
+      "viseme": "ih"
+    },
+    {
+      "start": 463,
+      "end": 494,
+      "viseme": "aa"
+    },
+    {
+      "start": 494,
+      "end": 518,
+      "viseme": "ih"
+    },
+    {
+      "start": 518,
+      "end": 547,
+      "viseme": "oh"
+    },
+    {
+      "start": 547,
+      "end": 564,
+      "viseme": "fv"
+    },
+    {
+      "start": 564,
+      "end": 586,
+      "viseme": "eh"
+    },
+    {
+      "start": 586,
+      "end": 750,
+      "viseme": "background"
+    }
+  ]
+}

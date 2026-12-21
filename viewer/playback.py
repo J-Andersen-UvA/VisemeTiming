@@ -1,18 +1,16 @@
-"""Play mouth recordings and handle keyboard and timeline controls."""
+"""Play recordings and handle keyboard and timeline controls."""
 
 from bisect import bisect_left, bisect_right
 from time import perf_counter
+import tkinter as tk
 
 import cv2
+from PIL import Image, ImageTk
 
 from shared import config
 from shared.mouth_data import loadClip
 from . import drawing, timeline
-
-
-LEFT_KEYS = (2424832, 65361, 63234, 16777234)
-RIGHT_KEYS = (2555904, 65363, 63235, 16777236)
-WINDOW_NAME = "MediaPipe motion and mouth video"
+from .notes import NotesPanel
 
 
 def annotationJump(starts, ends, frameIndex, direction):
@@ -25,89 +23,190 @@ def annotationJump(starts, ends, frameIndex, direction):
     return starts[index] if 0 <= index < len(starts) else frameIndex
 
 
-def playClip(clip, showOverlay):
-    frameCount = len(clip.frames)
-    fps = clip.fps
-    paused = False
-    dragLane = None
-    frameIndex = clip.firstFrame
-    fullRange = (0, frameCount - 1)
-    zoomRange = timeline.detailRange(frameIndex, fps, frameCount)
-    starts, ends = zip(*clip.annotationFrames)
+class Viewer:
+    def __init__(self, root):
+        self.root = root
+        self.showOverlay = True
+        self.timer = None
+        self.clip = None
+        self.paused = True
+        self.dragLane = None
+        self.notes = NotesPanel(root, self.pause)
+        self.notes.pack(side="right", fill="y")
+        controls = tk.Frame(root, bg="#232629", padx=8, pady=6)
+        controls.pack(side="bottom", fill="x")
+        self.playButton = tk.Button(controls, width=8, command=self.toggle, relief="flat")
+        self.playButton.pack(side="left", padx=4)
+        tk.Button(controls, text="Next video", command=lambda: self.leave(True),
+                  relief="flat").pack(side="right", padx=4)
+        tk.Label(controls, text="Space  Play / pause      ← →  Jump      L  Lips      N  Next      Esc  Quit",
+                 bg=controls["bg"], fg="#c1c8cc", font=("Segoe UI", 9)).pack(expand=True)
+        self.canvas = tk.Canvas(root, bg="#181818", highlightthickness=0, takefocus=True)
+        self.canvas.pack(fill="both", expand=True)
+        self.image = self.canvas.create_image(0, 0, anchor="nw")
+        self.canvas.bind("<Configure>", self.resize)
+        self.canvas.bind("<Button-1>", self.scrub)
+        self.canvas.bind("<B1-Motion>", self.scrub)
+        self.canvas.bind("<ButtonRelease-1>", self.endDrag)
+        self.canvas.bind("<space>", lambda event: self.toggle())
+        self.canvas.bind("<Left>", lambda event: self.jump(-1))
+        self.canvas.bind("<Right>", lambda event: self.jump(1))
+        self.canvas.bind("<l>", self.toggleOverlay)
+        self.canvas.bind("<n>", lambda event: self.leave(True))
+        root.bind("<Control-s>", self.save)
+        root.bind("<Escape>", self.escape)
+        root.protocol("WM_DELETE_WINDOW", lambda: self.leave(False))
+        root.minsize(720, 440)
+        root.update_idletasks()
+        frameHeight = config.SOURCE_SIZE[1] + 2 * timeline.TIMELINE_HEIGHT + 3 * timeline.PILOT_HEIGHT
+        height = min(frameHeight, root.winfo_screenheight() - 150)
+        width = round(height * config.SOURCE_SIZE[0] / frameHeight) + self.notes.winfo_reqwidth()
+        root.geometry(f"{min(width, root.winfo_screenwidth() - 50)}x{height + controls.winfo_reqheight()}")
 
-    timelineTop = config.SOURCE_SIZE[1]
-    timelineBottom = timelineTop + 2 * timeline.TIMELINE_HEIGHT + timeline.PILOT_HEIGHT * len(clip.lanes)
+    def play(self, clip, media):
+        self.clip = clip
+        self.index = clip.firstFrame
+        self.starts, self.ends = zip(*clip.annotationFrames)
+        self.full = (0, len(clip.frames) - 1)
+        self.zoom = self.detail()
+        self.dragLane = None
+        self.nextVideo = False
+        self.notes.open(media)
+        self.root.title(f"{media.name}  —  Viseme Timing")
+        self.canvas.focus_set()
+        self.resume()
+        self.root.mainloop()
+        self.clip = None
+        return self.nextVideo
 
-    def scrub(event, x, y, _flags, _param):
-        nonlocal frameIndex, paused, dragLane, zoomRange
-        if event == cv2.EVENT_LBUTTONDOWN and timelineTop <= y < timelineBottom:
-            paused = True
-            dragLane = "full" if y < timelineTop + timeline.TIMELINE_HEIGHT else "detail"
-        if dragLane is not None and event in (cv2.EVENT_LBUTTONDOWN, cv2.EVENT_MOUSEMOVE, cv2.EVENT_LBUTTONUP):
-            frameRange = fullRange if dragLane == "full" else zoomRange
-            frameIndex = timeline.timelineFrame(x, config.SOURCE_SIZE[0], frameRange)
-            if dragLane == "full":
-                zoomRange = timeline.detailRange(frameIndex, fps, frameCount)
-        if event == cv2.EVENT_LBUTTONUP:
-            dragLane = None
+    def detail(self):
+        return timeline.detailRange(self.index, self.clip.fps, len(self.clip.frames))
 
-    cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_AUTOSIZE)
-    cv2.setMouseCallback(WINDOW_NAME, scrub)
-    while frameIndex < frameCount:
-        renderStart = perf_counter()
-        displayedFrame = frameIndex
-        if not zoomRange[0] <= displayedFrame <= zoomRange[1]:
-            zoomRange = timeline.detailRange(displayedFrame, fps, frameCount)
-        display = drawing.drawPlayback(clip, displayedFrame, zoomRange, showOverlay)
-        cv2.imshow(WINDOW_NAME, display)
-        remainingMs = 1000 / fps - (perf_counter() - renderStart) * 1000
-        key = cv2.waitKeyEx(25 if paused else max(1, round(remainingMs)))
-        if key == 27:
-            return False, showOverlay
-        if key == ord("n"):
-            break
-        if key == ord("l"):
-            showOverlay = not showOverlay
-            continue
-        if key == ord(" "):
-            paused = not paused
-            continue
-        if key in LEFT_KEYS or key in RIGHT_KEYS:
-            direction = -1 if key in LEFT_KEYS else 1
-            frameIndex = annotationJump(starts, ends, frameIndex, direction)
-            zoomRange = timeline.detailRange(frameIndex, fps, frameCount)
-            paused = True
-            continue
-        if not paused and frameIndex == displayedFrame:
-            if frameIndex == fullRange[1]:
-                paused = True
-            else:
-                frameIndex += 1
-    return True, showOverlay
+    def leave(self, nextVideo):
+        self.pause()
+        if self.notes.canLeave():
+            self.nextVideo = nextVideo
+            self.root.quit()
+
+    def save(self, event):
+        self.notes.save()
+        return "break"
+
+    def escape(self, event):
+        if event.widget is self.notes.editor:
+            self.canvas.focus_set()
+        else:
+            self.leave(False)
+        return "break"
+
+    def pause(self):
+        self.paused = True
+        if self.timer is not None:
+            self.root.after_cancel(self.timer)
+            self.timer = None
+        self.playButton.configure(text="Play")
+
+    def resume(self):
+        self.canvas.focus_set()
+        self.paused = False
+        self.playButton.configure(text="Pause")
+        self.started = perf_counter()
+        self.startIndex = self.index
+        self.tick()
+
+    def toggle(self):
+        self.canvas.focus_set()
+        if self.paused:
+            if self.index == self.full[1]:
+                self.index = 0
+            self.resume()
+        else:
+            self.pause()
+
+    def tick(self):
+        self.timer = None
+        elapsed = perf_counter() - self.started
+        self.index = min(self.full[1], self.startIndex + int(elapsed * self.clip.fps))
+        self.render()
+        if self.index == self.full[1]:
+            self.pause()
+        else:
+            deadline = self.started + (self.index - self.startIndex + 1) / self.clip.fps
+            self.timer = self.root.after(max(1, round(1000 * (deadline - perf_counter()))), self.tick)
+
+    def toggleOverlay(self, event):
+        self.showOverlay = not self.showOverlay
+        self.render()
+
+    def jump(self, direction):
+        self.pause()
+        self.index = annotationJump(self.starts, self.ends, self.index, direction)
+        self.zoom = self.detail()
+        self.render()
+
+    def scrub(self, event):
+        self.canvas.focus_set()
+        x = (event.x - self.left) / self.scale
+        y = (event.y - self.top) / self.scale
+        if self.dragLane is None:
+            if not (0 <= x < self.width and config.SOURCE_SIZE[1] <= y < self.height):
+                return
+            self.pause()
+            self.dragLane = "full" if y < config.SOURCE_SIZE[1] + timeline.TIMELINE_HEIGHT else "detail"
+        frameRange = self.full if self.dragLane == "full" else self.zoom
+        self.index = timeline.timelineFrame(x, self.width, frameRange)
+        if self.dragLane == "full":
+            self.zoom = self.detail()
+        self.render()
+
+    def endDrag(self, event):
+        if self.dragLane is not None:
+            self.scrub(event)
+            self.dragLane = None
+
+    def resize(self, event):
+        if self.clip is not None:
+            self.render()
+
+    def render(self):
+        if not self.zoom[0] <= self.index <= self.zoom[1]:
+            self.zoom = self.detail()
+        frame = drawing.drawPlayback(self.clip, self.index, self.zoom, self.showOverlay)
+        self.height, self.width = frame.shape[:2]
+        w, h = self.canvas.winfo_width(), self.canvas.winfo_height()
+        self.scale = min(w / self.width, h / self.height)
+        size = (max(1, round(self.width * self.scale)), max(1, round(self.height * self.scale)))
+        self.left, self.top = (w - size[0]) // 2, (h - size[1]) // 2
+        if size != (self.width, self.height):
+            interpolation = cv2.INTER_AREA if self.scale < 1 else cv2.INTER_LINEAR
+            frame = cv2.resize(frame, size, interpolation=interpolation)
+        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        self.photo = ImageTk.PhotoImage(Image.fromarray(rgb), master=self.root)
+        self.canvas.coords(self.image, self.left, self.top)
+        self.canvas.itemconfigure(self.image, image=self.photo)
 
 
 def showRandomSamples(n=5, category=None, pilot=False, pilotFile=None, comparePilotFile=None):
     sources = config.clipSources(category, pilot, pilotFile, comparePilotFile)
-    showOverlay = True
+    viewer = None
     clipsShown = 0
     foundSource = False
-    for source in sources:
-        foundSource = True
-        clip = loadClip(source)
-        if clip is None:
-            continue
-        if not clipsShown:
-            print("Left/Right jumps to annotations. Drag either timeline to scrub. Space plays or pauses, "
-                  "L toggles lip landmarks, N picks the next clip, Esc quits.")
-        label = "SRT sign cues" if clip.colour else "ELAN mouth annotations"
-        print(f"{source.media.name} | {clip.fps:g} fps | {len(clip.annotations)} {label}")
-        try:
-            keepPlaying, showOverlay = playClip(clip, showOverlay)
-        finally:
-            cv2.destroyAllWindows()
-        clipsShown += 1
-        if not keepPlaying or clipsShown >= n:
-            break
-        del clip  # Release decoded frames before loading the next recording.
+    try:
+        for source in sources:
+            foundSource = True
+            clip = loadClip(source)
+            if clip is None:
+                continue
+            if viewer is None:
+                viewer = Viewer(config.createWindow())
+            label = "SRT sign cues" if clip.colour else "ELAN mouth annotations"
+            print(f"{source.media.name} | {clip.fps:g} fps | {len(clip.annotations)} {label}")
+            clipsShown += 1
+            if not viewer.play(clip, source.media) or clipsShown >= n:
+                break
+            del clip
+    finally:
+        if viewer is not None:
+            viewer.root.destroy()
     if foundSource and not clipsShown:
         print("No clips with matching annotations and sufficient lip tracking were found.")

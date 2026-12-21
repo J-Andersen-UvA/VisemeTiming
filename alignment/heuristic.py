@@ -20,12 +20,17 @@ TARGETS = {
 WEAK = {"tdn", "l", "schwa"}
 
 
-def motionFeatures(face, sourceSize=(1280, 720)):
+def trackingData(face, sourceSize):
     indices = [33, 263, 61, 291, 13, 14, 81, 178, 311, 402]
     points = face[:, indices, :2].astype(float) * sourceSize
     eye = points[:, 1] - points[:, 0]
     scale = np.linalg.norm(eye, axis=1)
     valid = (face[:, indices, 3].min(axis=1) > .5) & np.isfinite(points).all(axis=(1, 2)) & (scale > 5)
+    return points, eye, scale, valid
+
+
+def motionFeatures(face, sourceSize=(1280, 720)):
+    points, eye, scale, valid = trackingData(face, sourceSize)
     if np.count_nonzero(valid) < 30:
         return None
 

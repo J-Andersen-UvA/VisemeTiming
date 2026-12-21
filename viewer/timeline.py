@@ -152,3 +152,42 @@ def drawPilotTimeline(width, rows, frameIndex, zoomRange, heading="Estimated vis
     playhead = trackX(frameIndex)
     draw.line((playhead, 25, playhead, 50), fill=(255, 255, 255), width=2)
     return np.asarray(panel)[:, :, ::-1]
+
+
+def drawContinuousTimeline(width, segments, frameIndex, zoomRange):
+    first, last = zoomRange
+    left, right = TIMELINE_MARGIN, width - 1 - TIMELINE_MARGIN
+    span = max(1, last - first)
+
+    def trackX(frame):
+        return left + round(max(0, min(1, (frame - first) / span)) * (right - left))
+
+    panel = Image.new("RGB", (width, PILOT_HEIGHT), (32, 32, 32))
+    draw = ImageDraw.Draw(panel)
+    current = "Unknown"
+    names = {"background": "No viseme", "unknown": "Tracking unavailable"}
+    for i, segment in enumerate(segments):
+        a, b = segment["start"], segment["end"]
+        if b <= first or a > last:
+            continue
+        label = segment["viseme"]
+        active = a <= frameIndex < b
+        if active:
+            current = names.get(label, label)
+        x, stop = trackX(a), max(trackX(a), trackX(b) - 1)
+        if label == "background":
+            fill, ink = (62, 70, 77), (218, 223, 228)
+        elif label == "unknown":
+            fill, ink = (113, 81, 101), (255, 237, 247)
+        else:
+            green = (117, 204, 169) if i % 2 else (97, 181, 154)
+            fill, ink = ((246, 202, 115) if active else green), (24, 24, 24)
+        draw.rectangle((x, 29, stop, 47), fill=fill)
+        text = names.get(label, label)
+        if draw.textlength(text, font=DETAIL_FONT) + 6 <= stop - x:
+            draw.text((x + 3, 30), text, font=DETAIL_FONT, fill=ink)
+    draw.text((left, 3), f"Continuous (experimental)  |  {current}",
+              font=TIMING_FONT, fill=(230, 230, 230))
+    playhead = trackX(frameIndex)
+    draw.line((playhead, 25, playhead, 50), fill=(255, 255, 255), width=2)
+    return np.asarray(panel)[:, :, ::-1]

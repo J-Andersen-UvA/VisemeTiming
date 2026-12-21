@@ -33,6 +33,28 @@ Place the MediaPipe `face_landmarker.task` model in `.venv/models/` or specify i
 
 Select the recordings folder when prompted. The viewer remembers it and displays Learned and Heuristic lanes whenever both are available. Use `--pilot-file` for one alignment and `--compare-pilot-file` to override the automatic comparison. Existing preview JSON pairs remain readable.
 
+### Video notes
+
+Click the notes box to pause and type. Click **Save notes** or press **Ctrl+S**. To return to playback, click the video or press **Esc** in the editor. The viewer asks about unsaved changes before switching videos or quitting.
+
+Notes are plain UTF-8 files next to the video. For example, `M20240925_1819.mp4` uses `M20240925_1819.notes.txt`. Anyone opening the same recording with that file sees the notes. When copying a recording or sharing it through Git, include its notes file. The viewer does not upload or commit anything.
+
+### Experimental continuous timeline
+
+The third lane starts at frame zero and covers the entire recording. Green blocks are estimated visemes, gray means the model predicts no viseme, and purple indicates missing tracking. Scrub it like either of the original timing lanes.
+
+To regenerate the estimates from the existing Learned exports and landmarks, run this from the project root.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m alignment.continuous InputDataSubset
+~~~
+
+This writes `continuous.json` beside each recording's method folders. It leaves the original alignments unchanged. Regenerate after changing landmarks or Learned inputs. The viewer can display the saved estimates without training or loading SciPy.
+
+For each recording, the decoder trains on the other recordings' saved predictions. It ignores overlapping, weak and poorly tracked labels. It uses low-motion frames away from cues as approximate background examples. Each viseme needs at least eight model frames across two training recordings. The decoder uses lip opening, width, velocity and acceleration at 25 Hz with the Learned method's three-phase Gaussian states. It can switch between supported visemes and background without reading the target's words or timestamps. These are exploratory estimates, and the background labels have no independent annotation.
+
+## Project layout
+
 - `viewer/` handles playback controls, drawing and timelines.
 - `alignment/` contains MediaPipe extraction, Piper integration, reference training and both timing methods.
 - `shared/` contains settings, recording discovery, subtitle parsing and data loading.

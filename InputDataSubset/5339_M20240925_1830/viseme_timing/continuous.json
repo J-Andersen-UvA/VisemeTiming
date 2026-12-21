@@ -1,0 +1,100 @@
+{
+  "method": "continuous",
+  "experimental": true,
+  "recording": "M20240925_1830",
+  "fps": 59.94,
+  "frameCount": 480,
+  "modelFps": 25,
+  "trainingRecordings": [
+    "M20240925_1819",
+    "M20240925_1822",
+    "M20240925_1824",
+    "M20240925_1825",
+    "M20240925_1826",
+    "M20240925_1827",
+    "M20240925_1828",
+    "M20240925_1829",
+    "M20240925_1833"
+  ],
+  "trainingFrames": {
+    "background": 813,
+    "aa": 33,
+    "eh": 216,
+    "ih": 17,
+    "oh": 56,
+    "sz": 17,
+    "tdn": 68
+  },
+  "segments": [
+    {
+      "start": 0,
+      "end": 36,
+      "viseme": "background"
+    },
+    {
+      "start": 36,
+      "end": 44,
+      "viseme": "eh"
+    },
+    {
+      "start": 44,
+      "end": 142,
+      "viseme": "background"
+    },
+    {
+      "start": 142,
+      "end": 164,
+      "viseme": "aa"
+    },
+    {
+      "start": 164,
+      "end": 185,
+      "viseme": "oh"
+    },
+    {
+      "start": 185,
+      "end": 204,
+      "viseme": "sz"
+    },
+    {
+      "start": 204,
+      "end": 221,
+      "viseme": "eh"
+    },
+    {
+      "start": 221,
+      "end": 238,
+      "viseme": "background"
+    },
+    {
+      "start": 238,
+      "end": 257,
+      "viseme": "aa"
+    },
+    {
+      "start": 257,
+      "end": 276,
+      "viseme": "tdn"
+    },
+    {
+      "start": 276,
+      "end": 293,
+      "viseme": "eh"
+    },
+    {
+      "start": 293,
+      "end": 315,
+      "viseme": "background"
+    },
+    {
+      "start": 315,
+      "end": 324,
+      "viseme": "eh"
+    },
+    {
+      "start": 324,
+      "end": 480,
+      "viseme": "background"
+    }
+  ]
+}

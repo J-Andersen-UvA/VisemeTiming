@@ -3,8 +3,10 @@
 import argparse
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import random
+import sys
 
 
 SETTINGS_FILE = Path.home() / ".mouth_vis_data_dir"
@@ -39,6 +41,7 @@ class ClipSource:
     annotationsDir: Path | None
     primary: dict | None = None
     comparison: dict | None = None
+    continuous: Path | None = None
 
     @property
     def colour(self):
@@ -59,11 +62,24 @@ def sampleDir(folder, category):
     return folder / "by_annotation_count" / category if category else folder
 
 
+def createWindow():
+    import tkinter as tk
+
+    # Some Windows virtual environments omit the base interpreter's Tcl/Tk search path.
+    if sys.platform == "win32" and sys.prefix != sys.base_prefix:
+        libraries = Path(sys.base_prefix) / "tcl"
+        for name, version in (("tcl", tk.TclVersion), ("tk", tk.TkVersion)):
+            folder = libraries / f"{name}{version}"
+            if folder.is_dir():
+                os.environ.setdefault(f"{name.upper()}_LIBRARY", str(folder))
+    return tk.Tk()
+
+
 def chooseDataDir(initial, category=None, *, cropsOnly=False):
-    from tkinter import Tk, filedialog, messagebox
+    from tkinter import filedialog, messagebox
 
     validate = hasCrops if cropsOnly or category else hasData
-    root = Tk()
+    root = createWindow()
     root.withdraw()
     try:
         initial = next(path for path in (initial, *initial.parents, Path.home()) if path.is_dir())
@@ -169,7 +185,8 @@ def videoSource(path, primary, comparison):
     source = primary["source"]
     if comparison is None:
         comparison = automaticComparison(path, primary)
-    return ClipSource(source["video"], source["landmarks"], None, primary, comparison)
+    continuous = path.parent.parent / "continuous.json" if path.name == "alignment.json" else None
+    return ClipSource(source["video"], source["landmarks"], None, primary, comparison, continuous)
 
 
 def clipSources(category=None, pilot=False, pilotFile=None, comparePilotFile=None):

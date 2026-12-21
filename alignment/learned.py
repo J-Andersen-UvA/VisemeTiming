@@ -45,16 +45,20 @@ def fitStates(features, valid, examples, paths, fps):
                 samples.setdefault(key, []).append(values)
                 classSamples.setdefault(key[0], []).append(values)
 
-    pooled = features[valid]
+    keys = {key for example in examples for key in phasesFor(example[0])}
+    return estimateStates(samples, classSamples, features[valid], keys)
+
+
+def estimateStates(samples, classSamples, pooled, keys):
+    """Estimate the phase distributions shared by both decoders."""
     globalMean = pooled.mean(axis=0)
     globalVariance = np.maximum(pooled.var(axis=0), 1e-5)
     states = {}
-    keys = {key for example in examples for key in phasesFor(example[0])}
     for key in keys:
         parent = np.concatenate(classSamples[key[0]]) if key[0] in classSamples else None
         parentMean = parent.mean(axis=0) if parent is not None else globalMean
         parentVariance = parent.var(axis=0) if parent is not None else globalVariance
-        values = np.concatenate(samples[key]) if key in samples else np.empty((0, features.shape[1]))
+        values = np.concatenate(samples[key]) if key in samples else np.empty((0, pooled.shape[1]))
         count = len(values)
         # Shrink little-observed phases towards the viseme's pooled distribution.
         mean = (values.sum(axis=0) + 6 * parentMean) / (count + 6)

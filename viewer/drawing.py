@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 
 from shared.config import SOURCE_SIZE
-from .timeline import drawAnnotation, drawPilotTimeline, drawTimeline
+from .timeline import drawAnnotation, drawContinuousTimeline, drawPilotTimeline, drawTimeline
 
 
 OUTER_LIPS = [
@@ -122,5 +122,8 @@ def drawPlayback(clip, index, zoomRange, showOverlay):
         drawTimeline(width, clip.annotations, index, clip.fps, zoomRange),
     ]
     for heading, rows in clip.lanes:
-        panels.append(drawPilotTimeline(width, rows, index, zoomRange, heading))
+        if heading == "Continuous":
+            panels.append(drawContinuousTimeline(width, rows, index, zoomRange))
+        else:
+            panels.append(drawPilotTimeline(width, rows, index, zoomRange, heading))
     return np.vstack(panels)

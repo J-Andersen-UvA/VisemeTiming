@@ -2,6 +2,7 @@
 
 from bisect import bisect_left
 from dataclasses import dataclass
+import json
 from math import ceil
 from typing import NamedTuple
 import xml.etree.ElementTree as ET
@@ -166,6 +167,30 @@ def timingLane(data, stem, fps):
     return heading, clip["annotations"]
 
 
+def continuousLane(source, fps, count):
+    """Ignore missing or mismatched predictions without interrupting normal playback."""
+    path = source.continuous
+    if path is None or not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if (data["method"] != "continuous" or data["recording"] != source.media.stem
+                or data["frameCount"] != count or not np.isclose(data["fps"], fps)):
+            raise ValueError("recording or frame rate mismatch")
+        end = 0
+        for segment in data["segments"]:
+            if (segment["start"] != end or not isinstance(segment["end"], int)
+                    or segment["end"] <= end or not isinstance(segment["viseme"], str)):
+                raise ValueError("invalid or overlapping segment")
+            end = segment["end"]
+        if end != count:
+            raise ValueError("incomplete frame coverage")
+        return "Continuous", data["segments"]
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        print(f"Ignoring {path}: {error}")
+        return None
+
+
 def loadClip(source: ClipSource):
     stem = source.media.stem
     if source.colour:
@@ -186,7 +211,8 @@ def loadClip(source: ClipSource):
     if source.primary is not None and primary is None:
         return None
     comparison = timingLane(source.comparison, stem, fps)
-    lanes = [lane for lane in (primary, comparison) if lane]
+    continuous = continuousLane(source, fps, len(face))
+    lanes = [lane for lane in (primary, comparison, continuous) if lane]
     pilotStarts = {row["elanStart"] for row in primary[1]} if primary else None
 
     if source.colour:
@@ -206,7 +232,7 @@ def loadClip(source: ClipSource):
         return None
     visibleBoxes = [box if hasImage[i] else None for i, (box, _) in enumerate(boxes)]
     annotationFrames = []
-    firstFrame = None
+    firstFrame = 0 if continuous else None
     for annotation in annotations:
         start = ceil(annotation.startMs * fps / 1000)
         if start >= len(frames) or (pilotStarts is not None and start not in pilotStarts):
@@ -217,7 +243,7 @@ def loadClip(source: ClipSource):
             index = bisect_left(tracked, start)
             if index < len(tracked) and tracked[index] < end:
                 firstFrame = max(tracked[0], ceil((annotation.startMs - 1000) * fps / 1000))
-    if firstFrame is None:
+    if firstFrame is None or not annotationFrames:
         return None
     return PlaybackClip(source.colour, frames, previews, visibleBoxes, face, pose, hands,
                         fps, annotations, lanes, annotationFrames, firstFrame)
