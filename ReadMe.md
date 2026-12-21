@@ -39,6 +39,8 @@ Click the notes box to pause and type. Click **Save notes** or press **Ctrl+S**.
 
 Notes are plain UTF-8 files next to the video. For example, `M20240925_1819.mp4` uses `M20240925_1819.notes.txt`. Anyone opening the same recording with that file sees the notes. When copying a recording or sharing it through Git, include its notes file. The viewer does not upload or commit anything.
 
+Open [VIDEO_NOTES.md](InputDataSubset/VIDEO_NOTES.md) for all saved notes in the subset. Each entry links to the video and its individual note file by relative path. The viewer rebuilds the overview when opening the collection and after each save. Clearing a note removes its entry. Edit individual notes in the viewer, since the overview is generated. Share the overview and the individual files together.
+
 ### Experimental continuous timeline
 
 The third lane starts at frame zero and covers the entire recording. Green blocks are estimated visemes, gray means the model predicts no viseme, and purple indicates missing tracking. Scrub it like either of the original timing lanes.

@@ -63,7 +63,7 @@ class Viewer:
         width = round(height * config.SOURCE_SIZE[0] / frameHeight) + self.notes.winfo_reqwidth()
         root.geometry(f"{min(width, root.winfo_screenwidth() - 50)}x{height + controls.winfo_reqheight()}")
 
-    def play(self, clip, media):
+    def play(self, clip, media, collection=None):
         self.clip = clip
         self.index = clip.firstFrame
         self.starts, self.ends = zip(*clip.annotationFrames)
@@ -71,7 +71,7 @@ class Viewer:
         self.zoom = self.detail()
         self.dragLane = None
         self.nextVideo = False
-        self.notes.open(media)
+        self.notes.open(media, collection)
         self.root.title(f"{media.name}  —  Viseme Timing")
         self.canvas.focus_set()
         self.resume()
@@ -202,7 +202,7 @@ def showRandomSamples(n=5, category=None, pilot=False, pilotFile=None, comparePi
             label = "SRT sign cues" if clip.colour else "ELAN mouth annotations"
             print(f"{source.media.name} | {clip.fps:g} fps | {len(clip.annotations)} {label}")
             clipsShown += 1
-            if not viewer.play(clip, source.media) or clipsShown >= n:
+            if not viewer.play(clip, source.media, source.collection) or clipsShown >= n:
                 break
             del clip
     finally:

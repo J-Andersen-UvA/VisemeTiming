@@ -42,6 +42,7 @@ class ClipSource:
     primary: dict | None = None
     comparison: dict | None = None
     continuous: Path | None = None
+    collection: Path | None = None
 
     @property
     def colour(self):
@@ -181,12 +182,12 @@ def hasCrops(folder, category):
     return (base / "full_mouth_crops").is_dir() and (base / "mp_files").is_dir()
 
 
-def videoSource(path, primary, comparison):
+def videoSource(path, primary, comparison, folder):
     source = primary["source"]
     if comparison is None:
         comparison = automaticComparison(path, primary)
     continuous = path.parent.parent / "continuous.json" if path.name == "alignment.json" else None
-    return ClipSource(source["video"], source["landmarks"], None, primary, comparison, continuous)
+    return ClipSource(source["video"], source["landmarks"], None, primary, comparison, continuous, folder)
 
 
 def clipSources(category=None, pilot=False, pilotFile=None, comparePilotFile=None):
@@ -216,7 +217,7 @@ def clipSources(category=None, pilot=False, pilotFile=None, comparePilotFile=Non
             if not primary:
                 print(f"Missing media or invalid alignment at {alignment}")
                 return
-            yield videoSource(alignment, primary, comparison)
+            yield videoSource(alignment, primary, comparison, folder)
             return
         if comparison is None:
             comparison = automaticComparison(alignment, primary)
@@ -231,7 +232,7 @@ def clipSources(category=None, pilot=False, pilotFile=None, comparePilotFile=Non
             recording = firstRecording(paths)
             if recording:
                 path, data = recording
-                yield videoSource(path, data, comparison)
+                yield videoSource(path, data, comparison, folder)
         return
 
     if not hasCrops(folder, category):
@@ -250,7 +251,7 @@ def clipSources(category=None, pilot=False, pilotFile=None, comparePilotFile=Non
     for path in files:
         landmarks = base / "mp_files" / f"{path.stem}.npz"
         if landmarks.is_file():
-            yield ClipSource(path, landmarks, folder.parent, primary, comparison)
+            yield ClipSource(path, landmarks, folder.parent, primary, comparison, collection=folder)
 
 
 def viewerArguments():
