@@ -11,7 +11,8 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 
 from mouth_learned_alignment import ITERATIONS, alignLearned, trainLearnedAligner
-from mouth_vis import DATA_DIR, CROPS_DIR, LANDMARKS_DIR, loadMouthAnnotations
+from config import DATA_DIR, CROPS_DIR, LANDMARKS_DIR
+from mouth_data import loadMouthAnnotations
 
 
 PIPER_DIR = Path.home() / "Desktop/Code/piper1-gpl/libpiper/install-ue57/bin"

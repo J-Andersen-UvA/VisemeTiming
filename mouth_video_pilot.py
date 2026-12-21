@@ -12,7 +12,8 @@ import numpy as np
 
 from mouth_aligner import MODEL, PIPER_DIR, WORD_TYPES, align, motionFeatures, piperCandidates
 from mouth_learned_alignment import alignLearned, trainLearnedAligner
-from mouth_vis import LANDMARKS_DIR, loadMouthAnnotations
+from config import LANDMARKS_DIR
+from mouth_data import loadMouthAnnotations
 
 
 REFERENCE_CLIP = "CNGT0098_S001_b_720"
