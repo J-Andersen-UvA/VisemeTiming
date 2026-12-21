@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "method": "heuristic",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\Code\\VisemeTiming\\InputDataSubset\\5335_M20240925_1826\\M20240925_1826.mp4",
+    "landmarks": "D:\\Code\\VisemeTiming\\InputDataSubset\\5335_M20240925_1826\\M20240925_1826_face.npz",
+    "subtitles": "D:\\Code\\VisemeTiming\\InputDataSubset\\5335_M20240925_1826\\M20240925_1826_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 2358,
+        "endMs": 2888,
+        "text": "wij (jij en ik)",
+        "mouthType": "sign cue",
+        "candidate": "wij"
+      },
+      {
+        "startMs": 3067,
+        "endMs": 3705,
+        "text": "t-shirt",
+        "mouthType": "sign cue",
+        "candidate": "t-shirt"
+      },
+      {
+        "startMs": 3883,
+        "endMs": 4315,
+        "text": "IX",
+        "mouthType": "sign cue",
+        "candidate": "ix"
+      },
+      {
+        "startMs": 4427,
+        "endMs": 5372,
+        "text": "pakken",
+        "mouthType": "sign cue",
+        "candidate": "pakken"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1826": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "wij (jij en ik)",
+          "candidate": "wij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2358,
+          "cueEndMs": 2888,
+          "elanStart": 142,
+          "elanEnd": 174,
+          "mouthingStartFrame": 127,
+          "mouthingEndFrame": 177,
+          "segments": [
+            {
+              "phoneme": "ʋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 127,
+              "end": 132,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.1,
+              "relativeDuration": 0.1
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 132,
+              "end": 177,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.1,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.9
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "t-shirt",
+          "candidate": "t-shirt",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3067,
+          "cueEndMs": 3705,
+          "elanStart": 184,
+          "elanEnd": 223,
+          "mouthingStartFrame": 175,
+          "mouthingEndFrame": 228,
+          "segments": [
+            {
+              "phoneme": "t",
+              "viseme": "tdn",
+              "start": 175,
+              "end": 177,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.03773584905660377,
+              "relativeDuration": 0.03773584905660377
+            },
+            {
+              "phoneme": "eː",
+              "viseme": "eh",
+              "start": 177,
+              "end": 192,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.03773584905660377,
+              "relativeEnd": 0.32075471698113206,
+              "relativeDuration": 0.2830188679245283
+            },
+            {
+              "phoneme": "ʃ",
+              "viseme": "shCh",
+              "start": 192,
+              "end": 221,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.32075471698113206,
+              "relativeEnd": 0.8679245283018868,
+              "relativeDuration": 0.5471698113207548
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 221,
+              "end": 223,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8679245283018868,
+              "relativeEnd": 0.9056603773584906,
+              "relativeDuration": 0.037735849056603765
+            },
+            {
+              "phoneme": "r",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "t",
+              "viseme": "tdn",
+              "start": 223,
+              "end": 228,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9056603773584906,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.09433962264150941
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "text": "IX",
+          "candidate": "ix",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3883,
+          "cueEndMs": 4315,
+          "elanStart": 233,
+          "elanEnd": 259,
+          "mouthingStartFrame": 242,
+          "mouthingEndFrame": 269,
+          "segments": [
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 242,
+              "end": 245,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.1111111111111111,
+              "relativeDuration": 0.1111111111111111
+            },
+            {
+              "phoneme": "k",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "s",
+              "viseme": "sz",
+              "start": 245,
+              "end": 269,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.1111111111111111,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.8888888888888888
+            }
+          ]
+        },
+        {
+          "cueIndex": 4,
+          "text": "pakken",
+          "candidate": "pakken",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 4427,
+          "cueEndMs": 5372,
+          "elanStart": 266,
+          "elanEnd": 322,
+          "mouthingStartFrame": 273,
+          "mouthingEndFrame": 338,
+          "segments": [
+            {
+              "phoneme": "p",
+              "viseme": "bp",
+              "start": 273,
+              "end": 333,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.9230769230769231,
+              "relativeDuration": 0.9230769230769231
+            },
+            {
+              "phoneme": "ɑ",
+              "viseme": "aa",
+              "skipped": true,
+              "skippedReason": "alignment"
+            },
+            {
+              "phoneme": "k",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "start": 333,
+              "end": 336,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9230769230769231,
+              "relativeEnd": 0.9692307692307692,
+              "relativeDuration": 0.0461538461538461
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 336,
+              "end": 338,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9692307692307692,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.03076923076923077
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inputVersion": {
+    "settings": [
+      [
+        "D:\\Code\\VisemeTiming\\batch_znn_timing.py",
+        20146,
+        1797843993300043500
+      ],
+      [
+        "D:\\Code\\VisemeTiming\\mouth_aligner.py",
+        13252,
+        1797843993300543500
+      ],
+      [
+        "D:\\Code\\VisemeTiming\\mouth_video_pilot.py",
+        9401,
+        1797843993301543700
+      ],
+      [
+        "D:\\Code\\piper1-gpl\\libpiper\\install-ue57\\bin\\piper.dll",
+        1982976,
+        1794823294844267500
+      ],
+      [
+        "D:\\Code\\piper1-gpl\\voices\\nl_NL-alex-medium.onnx",
+        63221984,
+        1794823754095671300
+      ],
+      [
+        "D:\\Code\\piper1-gpl\\voices\\nl_NL-alex-medium.onnx.json",
+        5462,
+        1794823754271896200
+      ]
+    ],
+    "files": [
+      [
+        "D:\\Code\\VisemeTiming\\InputDataSubset\\5335_M20240925_1826\\M20240925_1826.mp4",
+        3699664,
+        1797843993147034700
+      ],
+      [
+        "D:\\Code\\VisemeTiming\\InputDataSubset\\5335_M20240925_1826\\M20240925_1826_face.npz",
+        2822360,
+        1797843993161034600
+      ],
+      [
+        "D:\\Code\\VisemeTiming\\InputDataSubset\\5335_M20240925_1826\\M20240925_1826_Gebaar-voor-gebaar.srt",
+        180,
+        1797843993148034700
+      ]
+    ]
+  }
+}

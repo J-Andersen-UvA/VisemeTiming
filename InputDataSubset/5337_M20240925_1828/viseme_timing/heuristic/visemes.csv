@@ -1,0 +1,6 @@
+﻿recordingId,recordingDate,cueIndex,cueStartMs,cueEndMs,label,word,cueStatus,method,sourceFps,alignmentFps,visemeIndex,phoneme,viseme,previousViseme,nextViseme,startFrame,endFrame,durationFrames,durationMs,mouthingStartFrame,mouthingEndFrame,mouthingDurationMs,relativeDuration,trackedFraction,weakCue,skippedReason,fitEligible
+M20240925_1828,20240925,1,1751,2071,jij,jij,aligned,heuristic,59.94,25.0,1,j,ih,,eh,91,127,36,600.6006006006006,91,139,800.8008008008009,0.75,1.0,False,,True
+M20240925_1828,20240925,1,1751,2071,jij,jij,aligned,heuristic,59.94,25.0,2,ɛ,eh,ih,ih,127,134,7,116.78345011678346,91,139,800.8008008008009,0.14583333333333337,1.0,False,,True
+M20240925_1828,20240925,1,1751,2071,jij,jij,aligned,heuristic,59.94,25.0,3,ɪ,ih,eh,,134,139,5,83.41675008341676,91,139,800.8008008008009,0.10416666666666663,1.0,False,,True
+M20240925_1828,20240925,4,3983,4464,aan,aan,aligned,heuristic,59.94,25.0,1,aː,aa,,tdn,240,264,24,400.40040040040043,240,269,483.81715048381716,0.8275862068965517,1.0,False,,True
+M20240925_1828,20240925,4,3983,4464,aan,aan,aligned,heuristic,59.94,25.0,2,n,tdn,aa,,264,269,5,83.41675008341676,240,269,483.81715048381716,0.1724137931034483,1.0,True,,True

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "method": "heuristic",
+  "modelFps": 25.0,
+  "source": {
+    "video": "D:\\Code\\VisemeTiming\\InputDataSubset\\5328_M20240925_1819\\M20240925_1819.mp4",
+    "landmarks": "D:\\Code\\VisemeTiming\\InputDataSubset\\5328_M20240925_1819\\M20240925_1819_face.npz",
+    "subtitles": "D:\\Code\\VisemeTiming\\InputDataSubset\\5328_M20240925_1819\\M20240925_1819_Gebaar-voor-gebaar.srt",
+    "annotations": [
+      {
+        "startMs": 2500,
+        "endMs": 3174,
+        "text": "wij (h/zij en ik)",
+        "mouthType": "sign cue",
+        "candidate": "wij"
+      },
+      {
+        "startMs": 3280,
+        "endMs": 3986,
+        "text": "romper",
+        "mouthType": "sign cue",
+        "candidate": "romper"
+      },
+      {
+        "startMs": 4136,
+        "endMs": 5058,
+        "text": "uitdoen",
+        "mouthType": "sign cue",
+        "candidate": "uitdoen"
+      }
+    ]
+  },
+  "clips": {
+    "M20240925_1819": {
+      "fps": 59.94,
+      "annotations": [
+        {
+          "cueIndex": 1,
+          "text": "wij (h/zij en ik)",
+          "candidate": "wij",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 2500,
+          "cueEndMs": 3174,
+          "elanStart": 150,
+          "elanEnd": 191,
+          "mouthingStartFrame": 137,
+          "mouthingEndFrame": 197,
+          "segments": [
+            {
+              "phoneme": "ʋ",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɛ",
+              "viseme": "eh",
+              "start": 137,
+              "end": 141,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.06666666666666667,
+              "relativeDuration": 0.06666666666666667
+            },
+            {
+              "phoneme": "ɪ",
+              "viseme": "ih",
+              "start": 141,
+              "end": 197,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.06666666666666667,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.9333333333333333
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "text": "romper",
+          "candidate": "romper",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 3280,
+          "cueEndMs": 3986,
+          "elanStart": 197,
+          "elanEnd": 239,
+          "mouthingStartFrame": 194,
+          "mouthingEndFrame": 240,
+          "segments": [
+            {
+              "phoneme": "r",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            },
+            {
+              "phoneme": "ɔ",
+              "viseme": "oh",
+              "start": 194,
+              "end": 223,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.6304347826086957,
+              "relativeDuration": 0.6304347826086957
+            },
+            {
+              "phoneme": "m",
+              "viseme": "m",
+              "start": 223,
+              "end": 228,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.6304347826086957,
+              "relativeEnd": 0.7391304347826086,
+              "relativeDuration": 0.10869565217391297
+            },
+            {
+              "phoneme": "p",
+              "viseme": "bp",
+              "start": 228,
+              "end": 237,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.7391304347826086,
+              "relativeEnd": 0.9347826086956522,
+              "relativeDuration": 0.19565217391304357
+            },
+            {
+              "phoneme": "ə",
+              "viseme": "schwa",
+              "start": 237,
+              "end": 240,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9347826086956522,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.06521739130434778
+            },
+            {
+              "phoneme": "r",
+              "viseme": "NULL",
+              "skipped": true,
+              "skippedReason": "unmapped"
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "text": "uitdoen",
+          "candidate": "uitdoen",
+          "mouthType": "sign cue",
+          "cueStatus": "aligned",
+          "cueStartMs": 4136,
+          "cueEndMs": 5058,
+          "elanStart": 248,
+          "elanEnd": 304,
+          "mouthingStartFrame": 264,
+          "mouthingEndFrame": 316,
+          "segments": [
+            {
+              "phoneme": "œ",
+              "viseme": "eu",
+              "start": 264,
+              "end": 293,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.0,
+              "relativeEnd": 0.5576923076923077,
+              "relativeDuration": 0.5576923076923077
+            },
+            {
+              "phoneme": "y",
+              "viseme": "uu",
+              "start": 293,
+              "end": 297,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.5576923076923077,
+              "relativeEnd": 0.6346153846153846,
+              "relativeDuration": 0.07692307692307687
+            },
+            {
+              "phoneme": "t",
+              "viseme": "tdn",
+              "start": 297,
+              "end": 302,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.6346153846153846,
+              "relativeEnd": 0.7307692307692307,
+              "relativeDuration": 0.09615384615384615
+            },
+            {
+              "phoneme": "d",
+              "viseme": "tdn",
+              "start": 302,
+              "end": 307,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.7307692307692307,
+              "relativeEnd": 0.8269230769230769,
+              "relativeDuration": 0.09615384615384615
+            },
+            {
+              "phoneme": "u",
+              "viseme": "oe",
+              "start": 307,
+              "end": 312,
+              "weakCue": false,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.8269230769230769,
+              "relativeEnd": 0.9230769230769231,
+              "relativeDuration": 0.09615384615384626
+            },
+            {
+              "phoneme": "n",
+              "viseme": "tdn",
+              "start": 312,
+              "end": 316,
+              "weakCue": true,
+              "trackedFraction": 1.0,
+              "relativeStart": 0.9230769230769231,
+              "relativeEnd": 1.0,
+              "relativeDuration": 0.07692307692307687
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inputVersion": {
+    "settings": [
+      [
+        "D:\\Code\\VisemeTiming\\batch_znn_timing.py",
+        20146,
+        1797843993300043500
+      ],
+      [
+        "D:\\Code\\VisemeTiming\\mouth_aligner.py",
+        13252,
+        1797843993300543500
+      ],
+      [
+        "D:\\Code\\VisemeTiming\\mouth_video_pilot.py",
+        9401,
+        1797843993301543700
+      ],
+      [
+        "D:\\Code\\piper1-gpl\\libpiper\\install-ue57\\bin\\piper.dll",
+        1982976,
+        1794823294844267500
+      ],
+      [
+        "D:\\Code\\piper1-gpl\\voices\\nl_NL-alex-medium.onnx",
+        63221984,
+        1794823754095671300
+      ],
+      [
+        "D:\\Code\\piper1-gpl\\voices\\nl_NL-alex-medium.onnx.json",
+        5462,
+        1794823754271896200
+      ]
+    ],
+    "files": [
+      [
+        "D:\\Code\\VisemeTiming\\InputDataSubset\\5328_M20240925_1819\\M20240925_1819.mp4",
+        3117695,
+        1797843993027029100
+      ],
+      [
+        "D:\\Code\\VisemeTiming\\InputDataSubset\\5328_M20240925_1819\\M20240925_1819_face.npz",
+        2648792,
+        1797843993040529300
+      ],
+      [
+        "D:\\Code\\VisemeTiming\\InputDataSubset\\5328_M20240925_1819\\M20240925_1819_Gebaar-voor-gebaar.srt",
+        142,
+        1797843993027529100
+      ]
+    ]
+  }
+}

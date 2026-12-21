@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "exploratory",
+  "method": "heuristic",
+  "response": "duration share multiplied by the number of aligned visemes",
+  "minimumSamples": 20,
+  "minimumDistinctWords": 5,
+  "minimumContextDates": 2,
+  "trainingMouthings": 42,
+  "trainingDates": [
+    "20240925"
+  ],
+  "holdoutDates": [],
+  "heldOutMouthings": 0,
+  "heldOutMeanAbsoluteShareError": null,
+  "signerIdsAvailable": false,
+  "validationNote": "Held out recording dates. A signer may occur on more than one date.",
+  "defaultWeight": 1.0,
+  "baseWeights": {
+    "eh": {
+      "weight": 0.2992537313432836,
+      "samples": 20
+    },
+    "ih": {
+      "weight": 1.7529411764705882,
+      "samples": 32
+    },
+    "tdn": {
+      "weight": 0.43103448275862044,
+      "samples": 31
+    }
+  },
+  "application": "Use a matching triplet multiplier, otherwise the geometric mean of matching pair multipliers. Normalize the resulting weights to the selected duration.",
+  "contextAdjustments": [],
+  "recordingsSelected": 10,
+  "recordingsProcessed": 10,
+  "recordingsWaitingForLandmarks": 0,
+  "recordingIds": [
+    "M20240925_1819",
+    "M20240925_1822",
+    "M20240925_1824",
+    "M20240925_1825",
+    "M20240925_1826",
+    "M20240925_1827",
+    "M20240925_1828",
+    "M20240925_1829",
+    "M20240925_1830",
+    "M20240925_1833"
+  ],
+  "failedRecordings": []
+}
