@@ -13,15 +13,94 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
-DATA_DIR = Path.home() / "Downloads" / "CNGT_r4_public" / "CNGT_r4_public" / "Mouth_annotations" / "Galya_MediaPipe"
-ANNOTATIONS_DIR = DATA_DIR.parent
-CROPS_DIR = DATA_DIR / "full_mouth_crops"
-LANDMARKS_DIR = DATA_DIR / "mp_files"
+SETTINGS_FILE = Path.home() / ".mouth_vis_data_dir"
+DEFAULT_DATA_DIR = Path.home() / "Downloads" / "CNGT_r4_public" / "CNGT_r4_public" / "Mouth_annotations" / "Galya_MediaPipe"
+
+
+def sampleDir(folder, category):
+    return folder / "by_annotation_count" / category if category else folder
+
+
+def chooseDataDir(category=None):
+    from tkinter import Tk, filedialog, messagebox
+
+    root = Tk()
+    root.withdraw()
+    try:
+        initial = next(path for path in (DATA_DIR, *DATA_DIR.parents, Path.home()) if path.is_dir())
+        while True:
+            choice = filedialog.askdirectory(parent=root, initialdir=str(initial), mustexist=True,
+                                              title="Select a recordings folder or Galya_MediaPipe")
+            if not choice:
+                return None
+            initial = Path(choice)
+            if hasData(initial, category):
+                try:
+                    SETTINGS_FILE.write_text(choice, encoding="utf-8")
+                except OSError as error:
+                    messagebox.showwarning("Could not save folder", str(error), parent=root)
+                return initial
+            messagebox.showerror("Missing data folders",
+                                 (f"Expected full_mouth_crops and mp_files in {sampleDir(initial, category)}."
+                                  if category else "Select a folder containing aligned recordings or MediaPipe crops."),
+                                 parent=root)
+    finally:
+        root.destroy()
+
+
+def recordingFiles(alignment):
+    # Copied datasets can still reference the original machine's absolute paths.
+    try:
+        data = json.loads(alignment.read_text(encoding="utf-8"))
+        source = data["source"]
+        directory = alignment.parent
+        if directory.parent.name == "viseme_timing":
+            directory = directory.parent.parent
+        for key in ("video", "landmarks"):
+            path = Path(source[key])
+            local = directory / path.name
+            source[key] = local if local.is_file() else alignment.parent / path
+            if not source[key].is_file():
+                return None
+        if source["annotations"] and source["video"].stem in data["clips"]:
+            return data
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def recordings(folder):
+    for alignment in folder.rglob("alignment.json"):
+        data = recordingFiles(alignment)
+        if data:
+            yield data
+
+
+def hasData(folder, category):
+    return hasCrops(folder, category) or (category is None and next(recordings(folder), None) is not None)
+
+
+def hasCrops(folder, category):
+    base = sampleDir(folder, category)
+    return (base / "full_mouth_crops").is_dir() and (base / "mp_files").is_dir()
+
+
 SOURCE_SIZE = (1280, 720)
 TIMELINE_MARGIN = 16
 TIMELINE_HEIGHT = 72
 PILOT_HEIGHT = 52
-PILOT_FILE = DATA_DIR / "viseme_alignment_pilot.json"
+PILOT_NAME = "viseme_alignment_pilot.json"
+DATA_DIR = DEFAULT_DATA_DIR
+if __name__ == "__main__":
+    try:
+        saved = Path(SETTINGS_FILE.read_text(encoding="utf-8").strip())
+        if saved.is_absolute():
+            DATA_DIR = saved
+    except (OSError, UnicodeError):
+        pass
+ANNOTATIONS_DIR = DATA_DIR.parent
+CROPS_DIR = DATA_DIR / "full_mouth_crops"
+LANDMARKS_DIR = DATA_DIR / "mp_files"
+PILOT_FILE = DATA_DIR / PILOT_NAME
 DETAIL_SECONDS = 6
 LEFT_KEYS = (2424832, 65361, 63234, 16777234)
 RIGHT_KEYS = (2555904, 65363, 63235, 16777236)
@@ -396,23 +475,38 @@ def drawPilotTimeline(width, rows, frameIndex, zoomRange, heading="Estimated vis
 
 
 def showRandomSamples(n=5, category=None, pilot=False, pilotFile=PILOT_FILE, comparePilotFile=None):
-    cropsDir = CROPS_DIR
-    landmarksDir = LANDMARKS_DIR
-    if category is not None:
-        categoryDir = DATA_DIR / "by_annotation_count" / category
-        cropsDir = categoryDir / "full_mouth_crops"
-        landmarksDir = categoryDir / "mp_files"
+    global ANNOTATIONS_DIR
+    dataDir = DATA_DIR
+    if not hasData(dataDir, category) and not (pilot and pilotFile.is_file()):
+        selected = chooseDataDir(category)
+        if selected is None:
+            return
+        if pilotFile.is_relative_to(dataDir):
+            pilotFile = selected / pilotFile.relative_to(dataDir)
+        if comparePilotFile and comparePilotFile.is_relative_to(dataDir):
+            comparePilotFile = selected / comparePilotFile.relative_to(dataDir)
+        dataDir = selected
+        ANNOTATIONS_DIR = dataDir.parent
 
     pilotClips = {}
     sourceConfig = None
     comparisonClips = {}
     pilotHeading = "Estimated visemes"
     comparisonHeading = "Comparison"
-    if pilot:
+    nested = (category is None and not hasCrops(dataDir, category)
+              and (not pilot or (pilotFile == dataDir / PILOT_NAME and not pilotFile.is_file())))
+    if nested:
+        pilot = True
+    elif pilot:
         if not pilotFile.is_file():
             print(f"No pilot alignments found at {pilotFile}. Run mouth_aligner.py first.")
             return
         pilotData = json.loads(pilotFile.read_text(encoding="utf-8"))
+        if pilotData.get("source"):
+            pilotData = recordingFiles(pilotFile)
+            if not pilotData:
+                print(f"Missing media or invalid alignment at {pilotFile}")
+                return
         pilotClips = pilotData["clips"]
         sourceConfig = pilotData.get("source")
         pilotHeading = "Learned" if pilotData.get("method") == "learned" else "Heuristic"
@@ -424,14 +518,25 @@ def showRandomSamples(n=5, category=None, pilot=False, pilotFile=PILOT_FILE, com
         comparisonClips = comparisonData["clips"]
         comparisonHeading = "Learned" if comparisonData.get("method") == "learned" else "Heuristic"
 
-    if sourceConfig:
-        files = [pilotFile.parent / sourceConfig["video"]]
+    if nested:
+        files = sorted(dataDir.rglob("alignment.json"))
+        random.shuffle(files)
+    elif sourceConfig:
+        files = [sourceConfig["video"]]
     else:
+        if not hasData(dataDir, category):
+            dataDir = chooseDataDir(category)
+            if dataDir is None:
+                return
+            ANNOTATIONS_DIR = dataDir.parent
+        base = sampleDir(dataDir, category)
+        cropsDir = base / "full_mouth_crops"
+        landmarksDir = base / "mp_files"
         files = sorted((*cropsDir.glob("*.npy"), *cropsDir.glob("*.npz")))
-    if pilot:
+    if pilot and not nested:
         files = [file for file in files if file.stem in pilotClips]
     if not files:
-        print(f"No mouth crops found at {cropsDir}")
+        print("No matching mouth clips found.")
         return
 
     showOverlay = True
@@ -444,6 +549,14 @@ def showRandomSamples(n=5, category=None, pilot=False, pilotFile=PILOT_FILE, com
         if clipsShown >= n:
             break
 
+        if nested:
+            data = recordingFiles(filePath)
+            if not data:
+                continue
+            sourceConfig = data["source"]
+            pilotClips = data["clips"]
+            pilotHeading = "Learned" if data.get("method") == "learned" else "Heuristic"
+            filePath = sourceConfig["video"]
         if sourceConfig:
             annotations = [MouthAnnotation(item["startMs"], item["endMs"], item["text"], item["mouthType"])
                            for item in sourceConfig["annotations"]]
@@ -452,7 +565,7 @@ def showRandomSamples(n=5, category=None, pilot=False, pilotFile=PILOT_FILE, com
         if not annotations:
             continue
 
-        landmarkPath = (pilotFile.parent / sourceConfig["landmarks"] if sourceConfig
+        landmarkPath = (sourceConfig["landmarks"] if sourceConfig
                         else landmarksDir / f"{filePath.stem}.npz")
         if not landmarkPath.is_file():
             continue
@@ -587,7 +700,7 @@ def showRandomSamples(n=5, category=None, pilot=False, pilotFile=PILOT_FILE, com
 
 
     if not clipsShown:
-        print("No clips with matching ELAN mouth annotations and sufficient lip tracking were found.")
+        print("No clips with matching annotations and sufficient lip tracking were found.")
 
 
 
