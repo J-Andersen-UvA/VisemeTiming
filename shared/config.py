@@ -16,6 +16,20 @@ CROPS_DIR = DATA_DIR / "full_mouth_crops"
 LANDMARKS_DIR = DATA_DIR / "mp_files"
 PILOT_NAME = "viseme_alignment_pilot.json"
 SOURCE_SIZE = (1280, 720)
+PIPER_DIR = Path.home() / "Desktop/Code/piper1-gpl/libpiper/install-ue57/bin"
+MODEL = Path.home() / "Desktop/Code/PiperTTS/LocalModels/nl_NL-alex-medium/nl_NL-alex-medium.onnx"
+
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+PIPER_PROJECT = PROJECT_DIR.parent / "piper1-gpl"
+if not (PIPER_DIR / "piper.dll").is_file():
+    PIPER_DIR = PIPER_PROJECT / "libpiper/install-ue57/bin"
+if not MODEL.is_file():
+    MODEL = PIPER_PROJECT / "voices" / MODEL.name
+DEFAULT_ROOT = Path("D:/videoDataZNN")
+PREVIEW = Path.home() / "Downloads" / "Je_mag_de_oppas_laten_zien_waar_alles_ligt" / "alignment_preview"
+FACE_MODEL = PROJECT_DIR / ".venv/models/face_landmarker.task"
+if not FACE_MODEL.is_file():
+    FACE_MODEL = PREVIEW / "models/face_landmarker.task"
 
 
 @dataclass(frozen=True)
@@ -82,6 +96,8 @@ def recordingFiles(alignment, data=None):
         directory = alignment.parent
         if directory.parent.name == "viseme_timing":
             directory = directory.parent.parent
+        elif directory.parent.parent.name == "viseme_timing":
+            directory = directory.parent.parent.parent
         for key in ("video", "landmarks"):
             path = Path(source[key])
             local = directory / path.name
@@ -95,7 +111,7 @@ def recordingFiles(alignment, data=None):
 
 
 def methodPaths(path):
-    # Batch output uses method subfolders. The video pilot uses sibling files.
+    # Also accept older preview exports with sibling JSON files.
     if path.name == "alignment.json" and path.parent.name in ("learned", "heuristic"):
         root = path.parent.parent
         return root / "learned" / path.name, root / "heuristic" / path.name

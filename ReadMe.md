@@ -1,16 +1,40 @@
 # Viseme Timing
 
-Estimate how neighboring visemes affect word mouthing in NGT so Mouth Correction can give each viseme a natural duration. Use spoken Dutch for comparison.
+Estimate Dutch viseme durations from mouth movements in NGT recordings. Process an MP4 or a directory with `batch_znn_timing.py`, then review the results in `mouth_vis.py`.
 
-Run from this folder in PowerShell. Both batch scripts default to D:\videoDataZNN.
+## Process recordings
+
+Run these commands from the project root in PowerShell. Choose the file or folder command.
 
 ~~~powershell
-$py = "$env:USERPROFILE\.pyenv\pyenv-win\versions\3.10.11\python.exe"
-& $py .\extract_znn_face.py
-& $py .\batch_znn_timing.py
-& $py .\mouth_vis.py --pilot-file "D:\videoDataZNN\5328_M20240925_1819\viseme_timing\learned\alignment.json"
+$py = ".\.venv\Scripts\python.exe"
+& $py .\batch_znn_timing.py ".\InputDataSubset\5328_M20240925_1819\M20240925_1819.mp4"
+& $py .\batch_znn_timing.py .\InputDataSubset
+& $py .\mouth_vis.py
 ~~~
 
-Add --watch to the timing batch in a second terminal to process recordings as extraction finishes.
+Directory searches include nested folders and skip ZNN left and right cameras. You can pass any individual MP4 directly. Put `<video>_Gebaar-voor-gebaar.srt` or `<video>.srt` beside each video. The aligner estimates timings for single-word cues and retains ambiguous labels for review.
+
+The pipeline reuses valid landmarks or extracts them to `<video>_face.npz`. Add `--full-tracking` to include pose and hand landmarks. The pipeline can also read existing `alignment_preview/landmarks.npz` in a single-video folder.
+
+By default, the pipeline runs both methods when the Corpus NGT reference is present and only Heuristic otherwise. Use `--method heuristic`, `--method learned` or `--method both` to require specific methods. To train Learned, set `--reference-dir` to the Galya_MediaPipe folder containing `mp_files/CNGT0098_S001_b_720.npz`. Its parent folder must contain `CNGT0098.eaf`.
+
+Each method writes `alignment.json` and `visemes.csv` under `viseme_timing/<method>/` beside the recording. Multiple recordings in a folder get separate `viseme_timing/<video>/<method>/` directories. For positional inputs, aggregate results go under `viseme_timing/summary/` with a separate subdirectory for single-file runs. Use `--output` to choose another aggregate directory.
+
+The existing `--root` directory option still writes summaries under `results/`. Without an input the command scans `D:\videoDataZNN`. Use `--limit N` to sample recordings and write summaries under a `pilot/` subdirectory. Use `--watch` only when running the optional `extract_znn_face.py` extractor separately.
+
+## Setup
+
+The local project uses a Python virtual environment. For a fresh checkout, create one with `python -m venv .venv` and run `.\.venv\Scripts\python.exe -m pip install numpy scipy pillow mediapipe opencv-contrib-python`.
+
+Place the MediaPipe `face_landmarker.task` model in `.venv/models/` or specify it with `--model`. Full tracking requires `pose_landmarker_lite.task` and `hand_landmarker.task` beside that model. Piper requires a runtime folder with `piper.dll` and `espeak-ng-data`, plus a Dutch ONNX voice and its JSON configuration. Override the defaults with `--runtime` and `--voice`.
+
+## Review recordings
+
+Select the recordings folder when prompted. The viewer remembers it and displays Learned and Heuristic lanes whenever both are available. Use `--pilot-file` for one alignment and `--compare-pilot-file` to override the automatic comparison. Existing preview JSON pairs remain readable.
+
+- `viewer/` handles playback controls, drawing and timelines.
+- `alignment/` contains MediaPipe extraction, Piper integration, reference training and both timing methods.
+- `shared/` contains settings, recording discovery, subtitle parsing and data loading.
 
 [Zin in NGT dataset](https://uvaauas.figshare.com/collections/Zin_in_NGT_Dataset/8558478)

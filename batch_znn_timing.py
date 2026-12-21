@@ -1,5 +1,5 @@
 from argparse import ArgumentParser
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 from functools import lru_cache
 import json
@@ -11,10 +11,10 @@ from zipfile import BadZipFile
 
 import numpy as np
 
-from extract_znn_face import DEFAULT_ROOT, MIDDLE_NAME
-from mouth_aligner import MODEL, PIPER_DIR, align, motionFeatures, piperCandidates
-from mouth_learned_alignment import alignLearned
-from mouth_video_pilot import fitReference, readSignCues
+from alignment import heuristic, learned, piper, reference
+from alignment.landmarks import currentOutput, extractFace, inputVersion, landmarkPath, saveLandmarks
+from shared import recordings
+from shared.config import DATA_DIR, DEFAULT_ROOT, FACE_MODEL, MODEL, PIPER_DIR, PREVIEW
 
 
 SINGLE_WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*")
@@ -33,31 +33,27 @@ def writeJson(path, data):
     temporary.replace(path)
 
 
-def alignRecording(video, landmarks, subtitles, method, reference, candidatesFor):
+def alignRecording(video, landmarks, subtitles, method, referenceModel, candidatesFor):
     with np.load(landmarks) as data:
         face = data["face"]
         sourceFps = float(data["fps"])
         sourceSize = data["sourceSize"]
-        if "sourceBytes" in data and (
-            data["sourceBytes"].item() != video.stat().st_size
-            or data["sourceMtimeNs"].item() != video.stat().st_mtime_ns
-        ):
-            raise ValueError("Face landmarks are stale. Run the extractor for this recording again.")
+
     if not np.isfinite(sourceFps) or sourceFps <= 0 or len(face) == 0:
         raise ValueError("Invalid landmark frame count or frame rate.")
 
-    modelFps, model = reference if reference is not None else (min(sourceFps, 25.0), None)
+    modelFps, model = referenceModel if referenceModel is not None else (min(sourceFps, 25.0), None)
     modelCount = int(np.ceil(len(face) * modelFps / sourceFps))
     sampleFrames = np.minimum(np.rint(np.arange(modelCount) * sourceFps / modelFps).astype(int), len(face) - 1)
-    features = motionFeatures(face[sampleFrames], tuple(sourceSize))
+    features = heuristic.motionFeatures(face[sampleFrames], tuple(sourceSize))
     if features is None:
         raise ValueError("Too few frames with usable face landmarks.")
     measures, valid, movement = features
     if model is not None:
         velocity = np.gradient(measures, axis=0)
-        learned = np.column_stack((measures, velocity, np.gradient(velocity, axis=0))), model
+        modelFeatures = np.column_stack((measures, velocity, np.gradient(velocity, axis=0))), model
 
-    cues = readSignCues(subtitles)
+    cues = recordings.readSignCues(subtitles)
     rows = []
     for cueIndex, cue in enumerate(cues, 1):
         word = cue["candidate"]
@@ -69,9 +65,9 @@ def alignRecording(video, landmarks, subtitles, method, reference, candidatesFor
             candidates = candidatesFor(word)
             if start < end and candidates:
                 if model is None:
-                    segments = align(candidates, measures, valid, movement, start, end, modelFps)
+                    segments = heuristic.align(candidates, measures, valid, movement, start, end, modelFps)
                 else:
-                    segments = alignLearned(candidates, valid, start, end, modelFps, learned)
+                    segments = learned.alignLearned(candidates, valid, start, end, modelFps, modelFeatures)
             if not segments:
                 segments = [
                     dict(phoneme=phone, viseme=viseme, skipped=True,
@@ -106,6 +102,7 @@ def alignRecording(video, landmarks, subtitles, method, reference, candidatesFor
 
 
 def csvRows(recording, payload):
+    match = recordings.MIDDLE_NAME.fullmatch(recording + ".mp4")
     clip = payload["clips"][recording]
     fps = clip["fps"]
     for cue in clip["annotations"]:
@@ -123,7 +120,7 @@ def csvRows(recording, payload):
             previous = segments[index - 1] if index > 0 else {}
             following = segments[index + 1] if index + 1 < len(segments) else {}
             yield dict(
-                recordingId=recording, recordingDate=recording[1:9], cueIndex=cue["cueIndex"],
+                recordingId=recording, recordingDate=match[1] if match else "", cueIndex=cue["cueIndex"],
                 cueStartMs=cue["cueStartMs"], cueEndMs=cue["cueEndMs"], label=cue["text"],
                 word=cue["candidate"], cueStatus=cue["cueStatus"], method=payload["method"],
                 sourceFps=fps, alignmentFps=payload["modelFps"], visemeIndex=index + 1,
@@ -141,7 +138,7 @@ def csvRows(recording, payload):
 
 
 def timingRules(groups, method, minSamples, minWords):
-    dates = sorted({group[0]["recordingDate"] for group in groups})
+    dates = sorted({group[0]["recordingDate"] for group in groups} - {""})
     holdout = set(dates[4::5] or dates[-1:]) if len(dates) >= 3 else set()
     training = [group for group in groups if group[0]["recordingDate"] not in holdout]
     samples = defaultdict(list)
@@ -171,7 +168,7 @@ def timingRules(groups, method, minSamples, minWords):
     adjustments = {}
     for key, observations in contexts.items():
         words = len({word for _, word, _ in observations})
-        days = len({day for _, _, day in observations})
+        days = len({day for _, _, day in observations} - {""})
         if len(observations) < minSamples or words < minWords or days < 2:
             continue
         ratios = [ratio for ratio, _, _ in observations]
@@ -229,38 +226,27 @@ def writeCsv(path, rows):
     temporary.replace(path)
 
 
-def inputVersion(path):
-    stat = path.stat()
-    return [str(path), stat.st_size, stat.st_mtime_ns]
-
-
-def recordingResults(video, face, args, settings, reference, candidatesFor):
-    subtitles = [
-        path for path in video.parent.glob("*.srt")
-        if path.stem.casefold().replace("-", "_") == video.stem.casefold() + "_gebaar_voor_gebaar"
-    ]
-    if len(subtitles) != 1:
-        raise ValueError(f"Expected one matching Gebaar-voor-gebaar SRT, found {len(subtitles)}.")
-    prefix = video.parent / "viseme_timing" / args.method
+def recordingResults(video, face, subtitles, recordingId, method, settings, getReference, candidatesFor):
+    prefix = recordings.timingFolder(video) / method
     alignment = prefix / "alignment.json"
     csvPath = prefix / "visemes.csv"
-    revision = dict(settings=settings, files=[inputVersion(path) for path in (video, face, subtitles[0])])
+    revision = dict(settings=settings,
+                    files=[inputVersion(path) for path in (video, face, subtitles)])
     payload = None
     if alignment.is_file():
         try:
             cached = json.loads(alignment.read_text(encoding="utf-8"))
-            if cached.get("inputVersion") == revision:
+            if isinstance(cached, dict) and cached.get("inputVersion") == revision and "clips" in cached:
                 payload = cached
         except (OSError, ValueError):
             pass
 
     reused = payload is not None
     if not reused:
-        model = reference()
-        before = inputVersion(face)
-        payload = alignRecording(video, face, subtitles[0], args.method, model, candidatesFor)
-        if before != revision["files"][1] or inputVersion(face) != before:
-            raise OSError("Face landmarks changed during alignment. Retry the recording.")
+        model = getReference() if method == "learned" else None
+        payload = alignRecording(video, face, subtitles, method, model, candidatesFor)
+        if revision["files"] != [inputVersion(path) for path in (video, face, subtitles)]:
+            raise OSError("Inputs changed during alignment. Retry the recording.")
         payload["inputVersion"] = revision
 
     rows = list(csvRows(video.stem, payload))
@@ -269,10 +255,13 @@ def recordingResults(video, face, args, settings, reference, candidatesFor):
         writeCsv(csvPath, rows)
     if not reused:
         writeJson(alignment, payload)
+    # Aggregate IDs can depend on the input directory. Keep per-video files stable.
+    for row in rows:
+        row["recordingId"] = recordingId
     return rows, reused
 
 
-def writeSummary(out, results, errors, remaining, args):
+def writeSummary(out, results, errors, remaining, args, method):
     out.mkdir(parents=True, exist_ok=True)
     groups = []
     for rows in results.values():
@@ -282,7 +271,7 @@ def writeSummary(out, results, errors, remaining, args):
                 byCue[row["cueIndex"]].append(row)
         groups.extend(byCue.values())
     writeCsv(out / "visemes.csv", (row for rows in results.values() for row in rows))
-    rules = timingRules(groups, args.method, args.min_samples, args.min_words)
+    rules = timingRules(groups, method, args.min_samples, args.min_words)
     rules.update(recordingsSelected=len(results) + len(errors) + remaining,
                  recordingsProcessed=len(results), recordingsWaitingForLandmarks=remaining,
                  recordingIds=list(results), failedRecordings=errors)
@@ -290,14 +279,34 @@ def writeSummary(out, results, errors, remaining, args):
     print(f"Updated dataset summary for {len(results):,} recordings in {out}", flush=True)
 
 
-def main():
-    parser = ArgumentParser(description="Align ZNN sign cues to face landmarks and export exploratory viseme timings.")
-    parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
-    parser.add_argument("--output", type=Path, help="Results directory. By default limited runs go into results/pilot.")
-    parser.add_argument("--method", choices=("learned", "heuristic"), default="learned")
+def settingsFor(method, args):
+    modules = [heuristic, piper, recordings]
+    dependencies = [Path(__file__).resolve(), args.runtime / "piper.dll", args.voice]
+    if method == "learned":
+        modules.extend((learned, reference))
+        dependencies.extend(reference.referenceFiles(args.reference_dir))
+    dependencies.extend(Path(module.__file__).resolve() for module in modules)
+    voiceConfig = args.voice.with_suffix(args.voice.suffix + ".json")
+    if voiceConfig.is_file():
+        dependencies.append(voiceConfig)
+    return [inputVersion(path) for path in dependencies]
+
+
+def parseArgs():
+    parser = ArgumentParser(description="Extract missing landmarks and align one MP4 or a directory of recordings.")
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("input", nargs="?", type=Path, help="MP4 file or directory to search recursively.")
+    inputs.add_argument("--root", type=Path, help="Alternative to the positional input.")
+    parser.add_argument("--output", type=Path, help="Directory for aggregate results, separate from clip outputs.")
+    parser.add_argument("--method", choices=("learned", "heuristic", "both"),
+                        help="Default: both when the reference is available, otherwise heuristic.")
+    parser.add_argument("--reference-dir", type=Path, default=DATA_DIR, help="Corpus NGT Galya_MediaPipe folder.")
+    parser.add_argument("--model", type=Path, default=FACE_MODEL, help="MediaPipe face_landmarker.task file.")
+    parser.add_argument("--dependencies", type=Path, default=PREVIEW / "dependencies")
+    parser.add_argument("--full-tracking", action="store_true", help="Also extract pose and hands using adjacent task models.")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--limit", type=int, help="Sample this many available recordings across the sorted recording dates.")
-    mode.add_argument("--watch", action="store_true", help="Wait for the extractor to publish each face NPZ.")
+    mode.add_argument("--limit", type=int, help="Sample this many recordings across the sorted recording dates.")
+    mode.add_argument("--watch", action="store_true", help="Wait for external landmark extraction instead of extracting.")
     parser.add_argument("--poll-seconds", type=float, default=30, help="Seconds between landmark checks in watch mode.")
     parser.add_argument("--min-samples", type=int, default=20)
     parser.add_argument("--min-words", type=int, default=5)
@@ -308,91 +317,129 @@ def main():
         parser.error("Numeric options must be positive.")
     if not np.isfinite(args.poll_seconds) or args.poll_seconds <= 0:
         parser.error("--poll-seconds must be a positive number.")
-    if not args.root.is_dir():
-        parser.error(f"Recording folder not found: {args.root}")
+    if args.watch and args.full_tracking:
+        parser.error("--full-tracking requires integrated extraction. Omit --watch.")
+    args.root = (args.input or args.root or DEFAULT_ROOT).resolve()
+    args.reference_dir = args.reference_dir.resolve()
+    args.runtime = args.runtime.resolve()
+    args.voice = args.voice.resolve()
+    try:
+        videos = recordings.findVideos(args.root)
+    except ValueError as error:
+        parser.error(str(error))
+    if args.limit and args.limit < len(videos):
+        indices = np.linspace(0, len(videos) - 1, args.limit, dtype=int)
+        videos = [videos[index] for index in indices]
+    if args.output is None:
+        if args.root.is_file():
+            args.output = recordings.timingFolder(args.root) / "summary" / args.root.stem
+        elif args.input:
+            args.output = args.root / "viseme_timing" / "summary"
+        else:
+            args.output = Path(__file__).parent / "results"
+        if args.limit:
+            args.output /= "pilot"
 
-    videos = sorted((video for video in args.root.resolve().rglob("*.mp4") if MIDDLE_NAME.fullmatch(video.name)),
-                    key=lambda video: (video.name.casefold(), str(video)))
-    if not videos:
-        parser.error(f"No middle-camera videos under {args.root}.")
-    if len({video.stem.casefold() for video in videos}) != len(videos):
-        parser.error("Middle-camera recording IDs must be unique.")
-    allJobs = [(video, video.with_name(f"{video.stem}_face.npz")) for video in videos]
-    available = [(video, face) for video, face in allJobs if face.is_file()]
-    if not available and not args.watch:
-        parser.error(f"No middle-camera videos with face landmarks under {args.root}.")
-    selected = allJobs if args.watch else available
-    if args.limit and args.limit < len(selected):
-        indices = np.linspace(0, len(selected) - 1, args.limit, dtype=int)
-        selected = [selected[index] for index in indices]
-    print(f"{len(videos):,} middle-camera videos, {len(available):,} with landmarks, {len(selected):,} selected.", flush=True)
+    missing = [path for path in reference.referenceFiles(args.reference_dir) if not path.is_file()]
+    if args.method is None:
+        args.method = "heuristic" if missing else "both"
+        if missing:
+            print("Corpus NGT reference unavailable. Running heuristic only. Use --reference-dir for learned timing.")
+    elif args.method != "heuristic" and missing:
+        parser.error(f"Missing reference {missing[0]}. Set --reference-dir or use --method heuristic.")
+    methods = ("heuristic", "learned") if args.method == "both" else (args.method,)
+    try:
+        settings = {method: settingsFor(method, args) for method in methods}
+    except OSError as error:
+        parser.error(f"{error}. Check --runtime and --voice.")
+    return args, videos, settings
 
-    output = args.output if args.output is not None else Path(__file__).parent / "results"
-    if args.output is None and args.limit:
-        output /= "pilot"
-    out = output.resolve() / args.method
-    project = Path(__file__).resolve().parent
-    dependencies = [Path(__file__).resolve(), project / "mouth_aligner.py", project / "mouth_video_pilot.py",
-                    args.runtime.resolve() / "piper.dll", args.voice.resolve()]
-    voiceConfig = args.voice.resolve().with_suffix(args.voice.suffix + ".json")
-    if voiceConfig.is_file():
-        dependencies.append(voiceConfig)
-    if args.method == "learned":
-        dependencies.append(project / "mouth_learned_alignment.py")
-    settings = [inputVersion(path) for path in dependencies]
 
+def main():
+    args, videos, settings = parseArgs()
+    print(f"{len(videos)} recordings selected. Methods: {', '.join(settings)}.", flush=True)
     phonemizer = None
 
     @lru_cache(maxsize=8192)
     def candidatesFor(word):
         nonlocal phonemizer
-        if phonemizer is None:
-            phonemizer = piperCandidates(args.runtime, args.voice)
+        try:
+            if phonemizer is None:
+                phonemizer = piper.piperCandidates(args.runtime, args.voice)
+                next(phonemizer)
+            result = phonemizer.send(word)
             next(phonemizer)
-        result = phonemizer.send(word)
-        next(phonemizer)
-        return result
+            return result
+        except (OSError, RuntimeError, StopIteration):
+            phonemizer.close()
+            phonemizer = None
+            raise
 
     @lru_cache(maxsize=1)
-    def reference():
-        return fitReference(candidatesFor) if args.method == "learned" else None
+    def getReference():
+        return reference.fitReference(candidatesFor, args.reference_dir)
 
-    results = {}
-    errors = []
-    pending = dict(selected)
-    dirty = True
-    interrupted = False
+    counts = Counter(video.stem.casefold() for video in videos)
+    results = {method: {} for method in settings}
+    errors = {method: [] for method in settings}
+    pending = videos.copy()
+
+    def summaries():
+        for method in settings:
+            remaining = len(videos) - len(results[method]) - len(errors[method])
+            writeSummary(args.output / method, results[method], errors[method], remaining, args, method)
+
+    def fail(method, recordingId, error):
+        errors[method].append(dict(recordingId=recordingId, error=str(error)))
+        print(f"{recordingId} ({method}): {error}", flush=True)
+
     try:
         while pending:
-            ready = [(video, face) for video, face in pending.items() if face.is_file()]
-            for video, face in ready:
+            waiting = []
+            for video in pending:
+                recordingId = video.stem
+                if counts[video.stem.casefold()] > 1:
+                    recordingId = video.relative_to(args.root).with_suffix("").as_posix()
                 try:
-                    rows, reused = recordingResults(video, face, args, settings, reference, candidatesFor)
-                    results[video.stem] = rows
-                    status = "reused existing outputs" if reused else f"wrote {len(rows)} candidates"
-                    print(f"{video.stem}: {status}.", flush=True)
-                except (OSError, ValueError, KeyError, BadZipFile) as error:
-                    errors.append(dict(recordingId=video.stem, error=str(error)))
-                    print(f"{video.stem}: {error}", flush=True)
-                del pending[video]
-                dirty = True
-            if dirty:
-                writeSummary(out, results, errors, len(pending), args)
-                dirty = False
-            if not args.watch or not pending:
-                break
-            if ready or len(pending) == len(selected):
-                print(f"Waiting for {len(pending):,} face landmark files.", flush=True)
-            sleep(args.poll_seconds)
+                    face = landmarkPath(video)
+                    if args.watch and not face.is_file():
+                        waiting.append(video)
+                        continue
+                    subtitles = recordings.signSubtitles(video)
+                    if not currentOutput(face, video, args.full_tracking):
+                        if args.watch:
+                            raise ValueError(f"Stale or invalid landmarks: {face}")
+                        print(f"{recordingId}: extracting landmarks.", flush=True)
+                        face = video.with_name(f"{video.stem}_face.npz")
+                        saveLandmarks(face, extractFace(video, args.model, args.dependencies, args.full_tracking))
+                except (OSError, ImportError, RuntimeError, ValueError, BadZipFile) as error:
+                    for method in settings:
+                        fail(method, recordingId, error)
+                else:
+                    for method, versions in settings.items():
+                        try:
+                            rows, reused = recordingResults(video, face, subtitles, recordingId, method,
+                                                            versions, getReference, candidatesFor)
+                            results[method][recordingId] = rows
+                            status = "reused existing outputs" if reused else f"wrote {len(rows)} candidates"
+                            print(f"{recordingId} ({method}): {status}.", flush=True)
+                        except (OSError, RuntimeError, ValueError, KeyError, BadZipFile, StopIteration) as error:
+                            fail(method, recordingId, error)
+            processed = len(pending) - len(waiting)
+            pending = waiting
+            if processed:
+                summaries()
+            if pending:
+                print(f"Waiting for {len(pending)} landmark files.", flush=True)
+                sleep(args.poll_seconds)
     except KeyboardInterrupt:
-        interrupted = True
-        if dirty:
-            writeSummary(out, results, errors, len(pending), args)
-        print(f"Stopped with {len(results):,} completed recordings and {len(pending):,} pending.", flush=True)
+        if any(results.values()):
+            summaries()
+        return 130
     finally:
         if phonemizer is not None:
             phonemizer.close()
-    return 130 if interrupted else int(bool(errors or pending))
+    return int(any(errors.values()))
 
 
 if __name__ == "__main__":

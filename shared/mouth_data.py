@@ -9,9 +9,10 @@ import xml.etree.ElementTree as ET
 import cv2
 import numpy as np
 
-from config import ANNOTATIONS_DIR, SOURCE_SIZE, ClipSource
+from .config import ANNOTATIONS_DIR, SOURCE_SIZE, ClipSource
 
 
+WORD_TYPES = {"M", "M-solo", "M-add", "M-spec"}
 CROP_LIPS = [
     61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291,
     308, 324, 318, 402, 317, 14, 87, 178, 88, 95,
