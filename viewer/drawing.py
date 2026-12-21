@@ -3,7 +3,8 @@
 import cv2
 import numpy as np
 
-from shared.config import SOURCE_SIZE
+from shared.config import HAND_SPEED_THRESHOLD, SOURCE_SIZE
+from .hand_speed import drawPalms, speedPanel
 from .timeline import drawAnnotation, drawContinuousTimeline, drawPilotTimeline, drawTimeline
 
 
@@ -69,6 +70,10 @@ def drawTracks(display, face, pose, hands, showOverlay):
     drawLandmarks(display, pose, (110, 230, 110), 3, POSE_CONNECTIONS)
     drawLandmarks(display, hands[0], (255, 170, 80), 2, HAND_CONNECTIONS)
     drawLandmarks(display, hands[1], (100, 120, 255), 2, HAND_CONNECTIONS)
+    drawFace(display, face, showOverlay)
+
+
+def drawFace(display, face, showOverlay):
     drawLandmarks(display, face, (175, 175, 175), 1, excluded=LIP_IDS)
     if showOverlay:
         for indices, color in ((OUTER_LIPS, (0, 255, 0)), (INNER_LIPS, (0, 220, 255))):
@@ -76,14 +81,18 @@ def drawTracks(display, face, pose, hands, showOverlay):
             drawLandmarks(display, face[indices], color, 2, edges)
 
 
-def renderColourFrame(frame, face, pose, hands, showOverlay):
+def renderColourFrame(frame, face, pose, hands, showOverlay, motion, index, threshold):
     width, height = SOURCE_SIZE
     frameHeight, frameWidth = frame.shape[:2]
     left, top = (width - frameWidth) // 2, (height - frameHeight) // 2
     display = np.full((height, width, 3), 24, dtype=np.uint8)
     region = display[top:top + frameHeight, left:left + frameWidth]
     region[:] = frame
-    drawTracks(region, face, pose, hands, showOverlay)
+    if motion is None:
+        drawTracks(region, face, pose, hands, showOverlay)
+    else:
+        drawFace(region, face, showOverlay)
+        drawPalms(region, motion, index, threshold)
     return display
 
 
@@ -104,11 +113,11 @@ def addMouthPreview(display, crop):
     display[y:y + h, x:x + w] = preview
 
 
-def drawPlayback(clip, index, zoomRange, showOverlay):
+def drawPlayback(clip, index, zoomRange, showOverlay, threshold=HAND_SPEED_THRESHOLD):
     frame = clip.frames[index]
     tracks = clip.face[index], clip.pose[index], clip.hands[index]
     if clip.colour:
-        display = renderColourFrame(frame, *tracks, showOverlay)
+        display = renderColourFrame(frame, *tracks, showOverlay, clip.motion, index, threshold)
     else:
         display = renderFrame(frame, clip.boxes[index], *tracks, showOverlay)
     if clip.previews[index] is not None:
@@ -126,4 +135,7 @@ def drawPlayback(clip, index, zoomRange, showOverlay):
             panels.append(drawContinuousTimeline(width, rows, index, zoomRange))
         else:
             panels.append(drawPilotTimeline(width, rows, index, zoomRange, heading))
+    if clip.motion is not None:
+        for side in range(2):
+            panels.append(speedPanel(width, clip.motion, side, index, zoomRange, threshold))
     return np.vstack(panels)

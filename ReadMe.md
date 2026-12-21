@@ -41,6 +41,20 @@ Notes are plain UTF-8 files next to the video. For example, `M20240925_1819.mp4`
 
 Open [VIDEO_NOTES.md](InputDataSubset/VIDEO_NOTES.md) for all saved notes in the subset. Each entry links to the video and its individual note file by relative path. The viewer rebuilds the overview when opening the collection and after each save. Clearing a note removes its entry. Edit individual notes in the viewer, since the overview is generated. Share the overview and the individual files together.
 
+### Hand speed
+
+When hand and pose tracking are available, the viewer shows a graph for each hand below the timing lanes. Drag either graph to scrub through the same range as Detail. The L and R dots mark the signer's palms, using the average position of the wrist and four knuckles.
+
+The red centre line is the threshold. The trace and palm dot turn green above it, and teal shading marks the interval. At or below the threshold they are red. Gaps indicate missing tracking. Both graphs share a scale with separate linear ranges above and below the centre line.
+
+Speed measures smoothed 2D movement in shoulder widths per second. Adjust **Hand speed threshold** in the sidebar for both hands and subsequent clips in the same session. The default is 1.0, set by `HAND_SPEED_THRESHOLD` in `shared/config.py`.
+
+To add pose and hand tracking to existing recordings, run the following command with the pose and hand models in `.venv/models/`. The root can also be one video. This saves `<video>_hands.npz` beside each video and leaves face landmarks and alignments unchanged.
+
+```powershell
+.\.venv\Scripts\python.exe extract_znn_face.py --root .\InputDataSubset --hands-only
+```
+
 ### Experimental continuous timeline
 
 The third lane starts at frame zero and covers the entire recording. Green blocks are estimated visemes, gray means the model predicts no viseme, and purple indicates missing tracking. Scrub it like either of the original timing lanes.

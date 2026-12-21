@@ -24,8 +24,33 @@ def mediaPipe():
     return mediapipe
 
 
+def orderedHands(result, pose, size):
+    """Match detections to the signer's wrists, including duplicate handedness labels."""
+    hands = np.zeros((2, 21, 3), dtype=np.float32)
+    if not result.hand_landmarks:
+        return hands
+    points = np.asarray([[(p.x, p.y, p.z) for p in hand] for hand in result.hand_landmarks])
+    sides = [int(side[0].category_name.lower() == "right") for side in result.handedness]
+    wrists = pose[15:17]
+    if np.all(wrists[:, 3] > .5):
+        distance = np.linalg.norm((points[:, None, 0, :2] - wrists[None, :, :2]) * size, axis=2)
+        if len(points) == 1:
+            sides = [int(distance[0].argmin())]
+        else:
+            direct = distance[0, 0] + distance[1, 1]
+            crossed = distance[0, 1] + distance[1, 0]
+            sides = [0, 1] if direct <= crossed else [1, 0]
+    for side, hand in zip(sides, points):
+        hands[side] = hand
+    return hands
+
+
 def extractFace(videoPath, model, dependencies, fullTracking=False):
-    if not model.is_file():
+    return extractTracks(videoPath, model, dependencies, includeHands=fullTracking)
+
+
+def extractTracks(videoPath, model, dependencies, *, includeFace=True, includeHands=False):
+    if includeFace and not model.is_file():
         raise FileNotFoundError(f"Face model not found: {model}. Use --model.")
     if dependencies.is_dir() and str(dependencies) not in sys.path:
         sys.path.insert(0, str(dependencies))
@@ -47,9 +72,10 @@ def extractFace(videoPath, model, dependencies, fullTracking=False):
         timestamps = []
         poses, hands = [], []
         with ExitStack() as stack:
-            detector = stack.enter_context(vision.FaceLandmarker.create_from_options(
-                vision.FaceLandmarkerOptions(**options(model), num_faces=1)))
-            if fullTracking:
+            if includeFace:
+                detector = stack.enter_context(vision.FaceLandmarker.create_from_options(
+                    vision.FaceLandmarkerOptions(**options(model), num_faces=1)))
+            if includeHands:
                 poseDetector = stack.enter_context(vision.PoseLandmarker.create_from_options(
                     vision.PoseLandmarkerOptions(**options(model.with_name("pose_landmarker_lite.task")), num_poses=1)))
                 handDetector = stack.enter_context(vision.HandLandmarker.create_from_options(
@@ -60,43 +86,44 @@ def extractFace(videoPath, model, dependencies, fullTracking=False):
                     break
                 height, width = frame.shape[:2]
                 # MediaPipe VIDEO mode expects increasing timestamps in milliseconds.
-                timestamp = round(1000 * len(faces) / fps)
+                timestamp = round(1000 * len(timestamps) / fps)
                 image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-                result = detector.detect_for_video(image, timestamp).face_landmarks
-                points = np.zeros((LANDMARK_COUNT, 4), dtype=np.float32)
-                if result:
-                    mesh = result[0]
-                    if len(mesh) != LANDMARK_COUNT:
-                        raise ValueError(f"Expected {LANDMARK_COUNT} face points, got {len(mesh)}")
-                    points[:] = [(point.x, point.y, point.z, 1.0) for point in mesh]
-                faces.append(points)
+                if includeFace:
+                    result = detector.detect_for_video(image, timestamp).face_landmarks
+                    points = np.zeros((LANDMARK_COUNT, 4), dtype=np.float32)
+                    if result:
+                        mesh = result[0]
+                        if len(mesh) != LANDMARK_COUNT:
+                            raise ValueError(f"Expected {LANDMARK_COUNT} face points, got {len(mesh)}")
+                        points[:] = [(point.x, point.y, point.z, 1.0) for point in mesh]
+                    faces.append(points)
                 timestamps.append(timestamp)
-                if fullTracking:
+                if includeHands:
                     pose = poseDetector.detect_for_video(image, timestamp).pose_landmarks
                     hand = handDetector.detect_for_video(image, timestamp)
                     poseFrame = np.zeros((33, 4), dtype=np.float32)
-                    handFrame = np.zeros((2, 21, 3), dtype=np.float32)
                     if pose:
                         poseFrame[:] = [(p.x, p.y, p.z, p.visibility or 0) for p in pose[0]]
-                    for side, points in zip(hand.handedness, hand.hand_landmarks):
-                        index = int(side[0].category_name.lower() == "right")
-                        handFrame[index] = [(p.x, p.y, p.z) for p in points]
                     poses.append(poseFrame)
-                    hands.append(handFrame)
+                    hands.append(orderedHands(hand, poseFrame, (width, height)))
 
-        if not faces or (expectedFrames > 0 and len(faces) != expectedFrames):
-            raise ValueError(f"Expected {expectedFrames} frames, decoded {len(faces)}")
-        face = np.asarray(faces)
-        if not face[:, 0, 3].any():
-            raise ValueError("No face detected in any frame")
+        count = len(timestamps)
+        if not count or (expectedFrames > 0 and count != expectedFrames):
+            raise ValueError(f"Expected {expectedFrames} frames, decoded {count}")
+        tracks = {}
+        if includeFace:
+            tracks["face"] = np.asarray(faces)
+            if not tracks["face"][:, 0, 3].any():
+                raise ValueError("No face detected in any frame")
+        if includeHands:
+            tracks.update(pose=np.asarray(poses), hands=np.asarray(hands))
         stat = videoPath.stat()
         if (before.st_size, before.st_mtime_ns) != (stat.st_size, stat.st_mtime_ns):
             raise OSError(f"Video changed during extraction: {videoPath}")
-        extra = dict(pose=np.asarray(poses), hands=np.asarray(hands)) if fullTracking else {}
-        return dict(face=face, fps=fps, sourceSize=(width, height),
+        return dict(fps=fps, sourceSize=(width, height),
                     timestampsMs=np.asarray(timestamps, dtype=np.int64),
                     sourceBytes=stat.st_size, sourceMtimeNs=stat.st_mtime_ns,
-                    frameCount=len(faces), **extra)
+                    frameCount=count, **tracks)
     finally:
         capture.release()
 
@@ -119,18 +146,22 @@ def confirmedPair(video, output):
     return False
 
 
-def currentOutput(output, video, fullTracking=False):
+def currentOutput(output, video, fullTracking=False, *, handsOnly=False):
     if not output.is_file():
         return False
     stat = video.stat()
     try:
         with np.load(output) as data:
-            required = {"face", "fps", "sourceSize"}
-            if fullTracking:
+            required = {"fps", "sourceSize"}
+            if not handsOnly:
+                required.add("face")
+            if fullTracking or handsOnly:
                 required.update(("pose", "hands"))
             if not required.issubset(data.files):
                 return False
             if "sourceBytes" not in data:
+                if handsOnly:
+                    return False
                 # Earlier video previews omitted file metadata.
                 cap = cv2.VideoCapture(str(video))
                 try:

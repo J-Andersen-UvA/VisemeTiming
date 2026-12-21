@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 
 from .config import ANNOTATIONS_DIR, SOURCE_SIZE, ClipSource
+from .hand_motion import HandMotion, loadHandMotion
 
 
 WORD_TYPES = {"M", "M-solo", "M-add", "M-spec"}
@@ -136,7 +137,7 @@ def loadColourVideo(path, face, pose):
             frames.append(cv2.resize(frame, size, interpolation=cv2.INTER_AREA))
         if not frames:
             raise RuntimeError(f"No colour video frames decoded from {path}")
-        return frames, previews, boxes
+        return frames, previews, boxes, (width, height)
     finally:
         capture.release()
 
@@ -155,6 +156,7 @@ class PlaybackClip:
     lanes: list[tuple[str, list]]
     annotationFrames: list[tuple[int, int]]
     firstFrame: int
+    motion: HandMotion | None = None
 
 
 def timingLane(data, stem, fps):
@@ -215,8 +217,10 @@ def loadClip(source: ClipSource):
     lanes = [lane for lane in (primary, comparison, continuous) if lane]
     pilotStarts = {row["elanStart"] for row in primary[1]} if primary else None
 
+    motion = None
     if source.colour:
-        frames, previews, boxes = loadColourVideo(source.media, face, pose)
+        frames, previews, boxes, size = loadColourVideo(source.media, face, pose)
+        motion = loadHandMotion(source.media, len(face), fps, size, hands, pose)
         hasImage = np.ones(len(frames), dtype=bool)
     else:
         frames = previews = loadFrames(source.media)
@@ -232,7 +236,7 @@ def loadClip(source: ClipSource):
         return None
     visibleBoxes = [box if hasImage[i] else None for i, (box, _) in enumerate(boxes)]
     annotationFrames = []
-    firstFrame = 0 if continuous else None
+    firstFrame = 0 if continuous or motion else None
     for annotation in annotations:
         start = ceil(annotation.startMs * fps / 1000)
         if start >= len(frames) or (pilotStarts is not None and start not in pilotStarts):
@@ -246,4 +250,4 @@ def loadClip(source: ClipSource):
     if firstFrame is None or not annotationFrames:
         return None
     return PlaybackClip(source.colour, frames, previews, visibleBoxes, face, pose, hands,
-                        fps, annotations, lanes, annotationFrames, firstFrame)
+                        fps, annotations, lanes, annotationFrames, firstFrame, motion)

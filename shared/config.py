@@ -18,6 +18,7 @@ CROPS_DIR = DATA_DIR / "full_mouth_crops"
 LANDMARKS_DIR = DATA_DIR / "mp_files"
 PILOT_NAME = "viseme_alignment_pilot.json"
 SOURCE_SIZE = (1280, 720)
+HAND_SPEED_THRESHOLD = 1.0  # shoulder widths per second
 PIPER_DIR = Path.home() / "Desktop/Code/piper1-gpl/libpiper/install-ue57/bin"
 MODEL = Path.home() / "Desktop/Code/PiperTTS/LocalModels/nl_NL-alex-medium/nl_NL-alex-medium.onnx"
 

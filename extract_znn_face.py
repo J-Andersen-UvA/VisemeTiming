@@ -8,7 +8,7 @@ from time import perf_counter
 
 import numpy as np
 
-from alignment.landmarks import currentOutput, extractFace, saveLandmarks
+from alignment.landmarks import currentOutput, extractTracks, saveLandmarks
 from shared.config import DEFAULT_ROOT, FACE_MODEL, PREVIEW
 from shared.recordings import findVideos
 
@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="Video file or recording directory.")
     parser.add_argument("--model", type=Path, default=FACE_MODEL)
     parser.add_argument("--dependencies", type=Path, default=PREVIEW / "dependencies")
+    parser.add_argument("--hands-only", action="store_true",
+                        help="Save hands and pose to separate _hands.npz files, leaving face data unchanged.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--benchmark", type=int, help="Process this many sampled videos in memory, without writing results.")
     mode.add_argument("--limit", type=int, help="Process at most this many pending videos.")
@@ -28,8 +30,9 @@ def main():
         videos = findVideos(args.root)
     except ValueError as error:
         parser.error(str(error))
-    pending = [(video, video.with_name(f"{video.stem}_face.npz")) for video in videos]
-    pending = [(video, output) for video, output in pending if not currentOutput(output, video)]
+    suffix = "_hands.npz" if args.hands_only else "_face.npz"
+    pending = [(video, video.with_name(video.stem + suffix)) for video in videos]
+    pending = [(video, output) for video, output in pending if not currentOutput(output, video, handsOnly=args.hands_only)]
     print(f"{len(videos):,} clips. {len(pending):,} pending.", flush=True)
     if not pending:
         return 0
@@ -44,7 +47,8 @@ def main():
     for index, (video, output) in enumerate(jobs, 1):
         started = perf_counter()
         try:
-            arrays = extractFace(video, args.model, args.dependencies)
+            arrays = extractTracks(video, args.model, args.dependencies,
+                                   includeFace=not args.hands_only, includeHands=args.hands_only)
             if args.benchmark:
                 with BytesIO() as buffer:
                     np.savez_compressed(buffer, **arrays)
@@ -54,9 +58,12 @@ def main():
                 size = output.stat().st_size
             elapsed = perf_counter() - started
             frames = arrays["frameCount"]
-            tracked = int(np.count_nonzero(arrays["face"][:, 0, 3]))
+            if args.hands_only:
+                tracked = np.count_nonzero(arrays["hands"].any(axis=(1, 2, 3)))
+            else:
+                tracked = np.count_nonzero(arrays["face"][:, 0, 3])
             measurements.append((elapsed, frames, size))
-            print(f"[{index}/{len(jobs)}] {video.name}  {tracked}/{frames} face frames  {elapsed:.2f} s", flush=True)
+            print(f"[{index}/{len(jobs)}] {video.name}  {tracked}/{frames} tracked frames  {elapsed:.2f} s", flush=True)
         except (OSError, RuntimeError, ImportError, ValueError) as error:
             failures += 1
             print(f"[{index}/{len(jobs)}] {video.name}: {error}", file=sys.stderr, flush=True)

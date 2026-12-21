@@ -9,7 +9,7 @@ from PIL import Image, ImageTk
 
 from shared import config
 from shared.mouth_data import loadClip
-from . import drawing, timeline
+from . import drawing, hand_speed, timeline
 from .notes import NotesPanel
 
 
@@ -31,8 +31,24 @@ class Viewer:
         self.clip = None
         self.paused = True
         self.dragLane = None
-        self.notes = NotesPanel(root, self.pause)
-        self.notes.pack(side="right", fill="y")
+        sidebar = tk.Frame(root, bg="#232629")
+        sidebar.pack(side="right", fill="y")
+        self.notes = NotesPanel(sidebar, self.pause)
+        self.notes.pack(fill="both", expand=True)
+        self.threshold = config.HAND_SPEED_THRESHOLD
+        self.speedControls = tk.Frame(sidebar, bg=sidebar["bg"], padx=16, pady=10)
+        tk.Label(self.speedControls, text="Hand speed threshold", font=("Segoe UI", 11, "bold"),
+                 bg=sidebar["bg"], fg="#f4f6f7").pack(anchor="w")
+        self.speedValue = tk.Label(self.speedControls, font=("Segoe UI", 10),
+                                   bg=sidebar["bg"], fg="#a6d9cd")
+        self.speedValue.pack(anchor="w")
+        self.slider = tk.Scale(self.speedControls, from_=.1, to=6, resolution=.05,
+                               orient="horizontal", showvalue=False, sliderlength=16,
+                               bg="#91ddc6", activebackground="#b7eadb", troughcolor="#15181a",
+                               bd=0, highlightthickness=0, command=self.adjustThreshold)
+        self.slider.set(self.threshold)
+        self.slider.pack(fill="x", pady=(8, 4))
+        self.adjustThreshold(self.threshold)
         controls = tk.Frame(root, bg="#232629", padx=8, pady=6)
         controls.pack(side="bottom", fill="x")
         self.playButton = tk.Button(controls, width=8, command=self.toggle, relief="flat")
@@ -59,9 +75,16 @@ class Viewer:
         root.minsize(720, 440)
         root.update_idletasks()
         frameHeight = config.SOURCE_SIZE[1] + 2 * timeline.TIMELINE_HEIGHT + 3 * timeline.PILOT_HEIGHT
+        frameHeight += 2 * hand_speed.HEIGHT
         height = min(frameHeight, root.winfo_screenheight() - 150)
         width = round(height * config.SOURCE_SIZE[0] / frameHeight) + self.notes.winfo_reqwidth()
         root.geometry(f"{min(width, root.winfo_screenwidth() - 50)}x{height + controls.winfo_reqheight()}")
+
+    def adjustThreshold(self, value):
+        self.threshold = float(value)
+        self.speedValue.configure(text=f"{self.threshold:.2f} shoulder widths/s")
+        if self.clip is not None and self.paused:
+            self.render()
 
     def play(self, clip, media, collection=None):
         self.clip = clip
@@ -72,6 +95,10 @@ class Viewer:
         self.dragLane = None
         self.nextVideo = False
         self.notes.open(media, collection)
+        if clip.motion is not None:
+            self.speedControls.pack(side="bottom", fill="x", before=self.notes)
+        else:
+            self.speedControls.pack_forget()
         self.root.title(f"{media.name}  —  Viseme Timing")
         self.canvas.focus_set()
         self.resume()
@@ -171,7 +198,7 @@ class Viewer:
     def render(self):
         if not self.zoom[0] <= self.index <= self.zoom[1]:
             self.zoom = self.detail()
-        frame = drawing.drawPlayback(self.clip, self.index, self.zoom, self.showOverlay)
+        frame = drawing.drawPlayback(self.clip, self.index, self.zoom, self.showOverlay, self.threshold)
         self.height, self.width = frame.shape[:2]
         w, h = self.canvas.winfo_width(), self.canvas.winfo_height()
         self.scale = min(w / self.width, h / self.height)
